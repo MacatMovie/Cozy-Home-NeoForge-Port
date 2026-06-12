@@ -290,6 +290,7 @@
   "tooltip.cozyhome.interact_with_cushion": "Interactuar con cojín:",
   "tooltip.cozyhome.sets_block_color": "Establece el color del bloque",
   "tooltip.cozyhome.toggle_light": "Alternar luz",
+  "tooltip.cozyhome.toggle_smoke": "Alternar humo",
   "tooltip.cozyhome.adds_cushion": "Añade un cojín estilizado al bloque",
   "tooltip.cozyhome.tells_time": "Indica la hora",
   "tooltip.cozyhome.on_interacted_with_dyeable_block": "Interaccionado con un bloque teñible:",

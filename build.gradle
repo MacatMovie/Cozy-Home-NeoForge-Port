@@ -8,7 +8,7 @@ version = project.mod_version
 group = project.maven_group
 
 base {
-	archivesName = project.archives_base_name
+	archivesName = "${project.archives_base_name}-${project.minecraft_version}-v${project.mod_version}"
 }
 
 architectury {
@@ -57,6 +57,12 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
+}
+
+// Keep release jars named like: CozyHome-NeoForge-1.21.1-v1.1.21.jar
+// rather than Gradle's default CozyHome-NeoForge-1.21.1-v1.1.21-1.1.21.jar.
+tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
+	archiveVersion.set("")
 }
 
 java {

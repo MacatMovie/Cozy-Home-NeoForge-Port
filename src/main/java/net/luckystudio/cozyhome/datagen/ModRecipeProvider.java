@@ -11,15 +11,21 @@ import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.StonecuttingRecipeJsonBuilder;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
+import net.minecraft.item.Item;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.Identifier;
 
 import java.util.concurrent.CompletableFuture;
 
 // Criterion is the necessary function needed to unlock the recipe.
 
 public class ModRecipeProvider extends FabricRecipeProvider {
+    public static final TagKey<Item> POLISHED_CALCITE = TagKey.of(RegistryKeys.ITEM, Identifier.of("c", "polished_calcite"));
+
     public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
         super(output, registriesFuture);
     }
@@ -292,6 +298,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .pattern("# #")
                 .input('#', input)
                 .criterion(hasItem(input), conditionsFromItem(input))
+                .offerTo(exporter);
+    }
+
+    public static void offerChimneyRecipeFromTag(RecipeExporter exporter, ItemConvertible output, TagKey<Item> input, String criterionName) {
+        ShapedRecipeJsonBuilder.create(
+                        RecipeCategory.BUILDING_BLOCKS,
+                        output, 3)
+                .pattern("# #")
+                .pattern("# #")
+                .pattern("# #")
+                .input('#', input)
+                .criterion(criterionName, conditionsFromTag(input))
                 .offerTo(exporter);
     }
 
@@ -639,6 +657,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         offerChimneyRecipe(exporter, ModBlocks.DIORITE_CHIMNEY, Blocks.POLISHED_DIORITE);
         offerChimneyRecipe(exporter, ModBlocks.ANDESITE_CHIMNEY, Blocks.POLISHED_ANDESITE);
         offerChimneyRecipe(exporter, ModBlocks.DEEPSLATE_CHIMNEY, Blocks.POLISHED_DEEPSLATE);
+        offerChimneyRecipeFromTag(exporter, ModBlocks.CALCITE_CHIMNEY, POLISHED_CALCITE, "has_polished_calcite");
         offerChimneyRecipe(exporter, ModBlocks.TUFF_CHIMNEY, Blocks.TUFF);
         offerChimneyRecipe(exporter, ModBlocks.BRICK_CHIMNEY, Blocks.BRICKS);
         offerChimneyRecipe(exporter, ModBlocks.MUD_CHIMNEY, Blocks.MUD);

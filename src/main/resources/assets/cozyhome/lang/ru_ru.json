@@ -292,6 +292,7 @@
   "tooltip.cozyhome.add_bubbles": "Add Bubbles",
   "tooltip.cozyhome.sets_block_color": "Устанавливает цвет блока",
   "tooltip.cozyhome.toggle_light": "Переключение света",
+  "tooltip.cozyhome.toggle_smoke": "Переключение дыма",
   "tooltip.cozyhome.toggle_switch": "Toggle Switch",
   "tooltip.cozyhome.adds_cushion": "Добавляет стилизованную подушку к блоку",
   "tooltip.cozyhome.tells_time": "Показывает время",
