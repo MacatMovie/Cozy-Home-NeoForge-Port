@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "cozyhome:block/chimney/tuff_chimney_top",
-    "side": "minecraft:block/chiseled_tuff"
+    "side": "minecraft:block/tuff"
   }
 }

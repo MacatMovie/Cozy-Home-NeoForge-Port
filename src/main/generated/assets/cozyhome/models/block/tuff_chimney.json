@@ -4,7 +4,7 @@
   "textures": {
     "bottom": "cozyhome:block/chimney/chimney_intake_iron",
     "extra": "cozyhome:block/chimney/tuff_chimney_intake_side",
-    "particle": "minecraft:block/chiseled_tuff",
+    "particle": "minecraft:block/tuff",
     "side": "cozyhome:block/chimney/tuff_chimney_side",
     "top": "cozyhome:block/chimney/tuff_chimney_top"
   }

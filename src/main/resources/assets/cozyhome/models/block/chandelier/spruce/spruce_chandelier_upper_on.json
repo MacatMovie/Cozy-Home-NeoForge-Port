@@ -1,8 +1,0 @@
-{
-  "parent": "cozyhome:block/chandelier/spruce/template_spruce_chandelier_upper",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "0": "cozyhome:block/chandelier/spruce_chandelier_on",
-    "particle": "cozyhome:block/chandelier/spruce_chandelier_on"
-  }
-}

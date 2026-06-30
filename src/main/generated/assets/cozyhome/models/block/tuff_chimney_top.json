@@ -2,7 +2,7 @@
   "parent": "cozyhome:block/chimney/template_chimney_top",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "minecraft:block/chiseled_tuff",
+    "particle": "minecraft:block/tuff",
     "side": "cozyhome:block/chimney/tuff_chimney_side",
     "top": "cozyhome:block/chimney/tuff_chimney_top"
   }
