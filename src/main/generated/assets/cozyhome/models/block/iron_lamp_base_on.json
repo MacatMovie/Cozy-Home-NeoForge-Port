@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/iron_lamp_base",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/iron_lamp_on",
     "particle": "cozyhome:block/break/iron_furniture"

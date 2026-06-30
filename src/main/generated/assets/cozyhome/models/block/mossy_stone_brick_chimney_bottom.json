@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/chimney/template_chimney_intake",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "cozyhome:block/chimney/chimney_intake_iron",
     "particle": "minecraft:block/mossy_stone_bricks",

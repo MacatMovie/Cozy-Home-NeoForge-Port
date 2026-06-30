@@ -2,5 +2,6 @@
   "parent": "cozyhome:block/flat/flat_15",
   "textures": {
     "up": "minecraft:block/lava_still"
-  }
+  },
+  "render_type": "minecraft:translucent"
 }

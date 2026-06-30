@@ -371,11 +371,11 @@ public class ModModelProvider extends FabricModelProvider {
                 CozyHome.id("block/stream_lava_landing"), new TextureMap().put(TextureKey.ALL, Identifier.ofVanilla("block/lava_flow")), blockStateModelGenerator.modelCollector);
 
         Identifier insetWater15ModelId = ModModels.INSET_WATER_FLAT_15.upload(
-                CozyHome.id("block/inset_water_15"), new TextureMap().put(TextureKey.UP, CozyHome.id("block/liquid/inset_water_still")), blockStateModelGenerator.modelCollector);
+                CozyHome.id("block/inset_water_15"), new TextureMap().put(TextureKey.UP, Identifier.ofVanilla("block/water_still")), blockStateModelGenerator.modelCollector);
         Identifier insetWater13ModelId = ModModels.INSET_WATER_FLAT_13.upload(
-                CozyHome.id("block/inset_water_13"), new TextureMap().put(TextureKey.UP, CozyHome.id("block/liquid/inset_water_still")), blockStateModelGenerator.modelCollector);
+                CozyHome.id("block/inset_water_13"), new TextureMap().put(TextureKey.UP, Identifier.ofVanilla("block/water_still")), blockStateModelGenerator.modelCollector);
         Identifier insetWater11ModelId = ModModels.INSET_WATER_FLAT_11.upload(
-                CozyHome.id("block/inset_water_11"), new TextureMap().put(TextureKey.UP, CozyHome.id("block/liquid/inset_water_still")), blockStateModelGenerator.modelCollector);
+                CozyHome.id("block/inset_water_11"), new TextureMap().put(TextureKey.UP, Identifier.ofVanilla("block/water_still")), blockStateModelGenerator.modelCollector);
         Identifier insetLava15ModelId = ModModels.INSET_LAVA_FLAT_15.upload(
                 CozyHome.id("block/inset_lava_15"), new TextureMap().put(TextureKey.UP, CozyHome.id("block/liquid/inset_lava_still")), blockStateModelGenerator.modelCollector);
         Identifier insetLava13ModelId = ModModels.INSET_LAVA_FLAT_13.upload(

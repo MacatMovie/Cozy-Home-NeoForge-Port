@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/wall_mirror/wall_mirror_bottom",
+  "render_type": "minecraft:cutout",
   "textures": {
     "back": "cozyhome:block/shared/dark_oak_board_bottom",
     "front": "cozyhome:block/shared/dark_oak_frame_bottom",

@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/chimney/template_chimney_top",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/calcite",
     "side": "cozyhome:block/chimney/calcite_chimney_side",

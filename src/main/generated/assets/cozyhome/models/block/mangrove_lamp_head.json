@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/mangrove_lamp_head",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/mangrove_lamp",
     "particle": "minecraft:block/mangrove_planks"

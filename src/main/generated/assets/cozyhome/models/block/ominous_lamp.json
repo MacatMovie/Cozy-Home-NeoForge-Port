@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/ominous_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/ominous_lamp",
     "particle": "cozyhome:block/break/ominous_furniture"

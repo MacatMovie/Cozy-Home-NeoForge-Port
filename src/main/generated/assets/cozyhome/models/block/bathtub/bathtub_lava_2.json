@@ -2,5 +2,6 @@
   "parent": "cozyhome:block/bathtub/bathtub_2",
   "textures": {
     "up": "minecraft:block/lava_still"
-  }
+  },
+  "render_type": "minecraft:translucent"
 }

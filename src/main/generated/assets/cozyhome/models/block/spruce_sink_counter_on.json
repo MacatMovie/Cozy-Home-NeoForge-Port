@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/counter/sink_counter_on",
+  "render_type": "minecraft:translucent",
   "textures": {
     "back": "cozyhome:block/counter/spruce_counter_back",
     "bottom": "cozyhome:block/counter/spruce_counter_bottom",

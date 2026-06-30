@@ -78,6 +78,7 @@ public class SinkBlock extends AbstractSinkBlock implements Waterloggable, Water
         super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(Text.translatable("tooltip.cozyhome.pulls_water_from").formatted(Formatting.GRAY));
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.behind")));
+        tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.below")));
     }
 
     @Override

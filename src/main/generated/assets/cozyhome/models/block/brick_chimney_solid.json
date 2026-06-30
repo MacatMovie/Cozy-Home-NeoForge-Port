@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cube_column",
+  "render_type": "minecraft:cutout",
   "textures": {
     "end": "cozyhome:block/chimney/brick_chimney_top",
     "side": "minecraft:block/bricks"

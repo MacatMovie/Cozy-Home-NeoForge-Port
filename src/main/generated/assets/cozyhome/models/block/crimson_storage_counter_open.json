@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/counter/storage_counter",
+  "render_type": "minecraft:cutout",
   "textures": {
     "back": "cozyhome:block/counter/crimson_counter_front",
     "bottom": "cozyhome:block/counter/crimson_counter_bottom",

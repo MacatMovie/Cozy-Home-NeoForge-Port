@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/generic_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/acacia_lamp",
     "particle": "minecraft:block/acacia_planks"

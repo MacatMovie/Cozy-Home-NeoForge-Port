@@ -3,6 +3,7 @@ package net.luckystudio.cozyhome.block.custom.fountains;
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.luckystudio.cozyhome.block.util.ModBlockUtilities;
+import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.util.ModSoundEvents;
@@ -13,6 +14,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.particle.BlockStateParticleEffect;
+import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -119,8 +122,8 @@ public class FountainSpoutBlock extends WallMountedBlock {
         BlockState targetState = world.getBlockState(targetPos);
         BooleanProperty property = Properties.WATERLOGGED;
         if (isFountainBlock(targetState)) {
-            if (targetState.get(CONTAINS) == ContainsBlock.WATER) return ContainsBlock.WATER;
-            if (targetState.get(CONTAINS) == ContainsBlock.LAVA) return ContainsBlock.LAVA;
+            ContainsBlock targetContents = targetState.get(CONTAINS);
+            if (targetContents != ContainsBlock.NONE) return targetContents;
         } else if (targetState.contains(property)) {
             if (targetState.get(property)) return ContainsBlock.WATER;
         } else if (targetState.getBlock() == Blocks.WATER_CAULDRON) {
@@ -128,7 +131,7 @@ public class FountainSpoutBlock extends WallMountedBlock {
         } else if (targetState.getBlock() == Blocks.LAVA_CAULDRON) {
             return ContainsBlock.LAVA;
         }
-        return ContainsBlock.NONE;
+        return ModLiquidCompat.getCreateLiquidFromSource(targetState);
     }
 
     private boolean isFountainBlock(BlockState targetState) {
@@ -147,26 +150,61 @@ public class FountainSpoutBlock extends WallMountedBlock {
         boolean isFloor = state.get(FACE) == BlockFace.FLOOR;
         boolean hasUnder = state.get(HAS_UNDER);
         double x = pos.getX() + 0.5;
-        double y = pos.getY() + 0.1;
+        double topY = pos.getY() + 0.475; // top of the floor-mounted spout, roughly 6 pixels above the old origin
+        double landingY = pos.getY() + 0.1;
         double z = pos.getZ() + 0.5;
 
         if (isFloor) {
             switch (contents) {
-                case LAVA -> world.addParticle(ParticleTypes.LAVA, false, x, y, z, 0, 0, 0);
+                case LAVA -> { } // handled by scheduledTick for a narrower upward spark stream
                 case WATER -> {
-                    world.addParticle(ParticleTypes.CLOUD, false, x, y, z, 0, 0.1, 0);
-                    world.addParticle(ParticleTypes.SPLASH, false, x, pos.getY() + 2.1, z, 0, 0.1, 0);
+                    world.addParticle(ParticleTypes.CLOUD, false, x, topY, z, 0, 0.1, 0);
+                    spawnWaterSplash(world, random, x, topY, z, 4, 0.28);
+                }
+                case HONEY, CHOCOLATE -> {
+                    world.playSound(null, pos, ModSoundEvents.LIGHT_WATER_FLOW, SoundCategory.AMBIENT, 0.05f, 0.75f);
+                    spawnSmallLiquidSpray(world, random, contents, x, topY, z, 4, 0.36D, 0.010D);
+                }
+                default -> {
                 }
             }
         } else if (hasUnder) {
             switch (contents) {
-                case LAVA -> world.addParticle(ParticleTypes.SMOKE, false, x, y, z, 0, 0, 0);
+                case LAVA -> world.addParticle(ParticleTypes.SMOKE, false, x, landingY, z, 0, 0, 0);
                 case WATER -> {
                     world.playSound(null, pos, ModSoundEvents.LIGHT_WATER_FLOW, SoundCategory.AMBIENT, 0.1f, 1);
-                    world.addParticle(ParticleTypes.CLOUD, false, x, y, z, 0, 0, 0);
-                    world.addParticle(ParticleTypes.SPLASH, false, x, y, z, 0, 0, 0);
+                    world.addParticle(ParticleTypes.CLOUD, false, x, landingY, z, 0, 0, 0);
+                    spawnWaterSplash(world, random, x, landingY, z, 1, 0.0);
+                }
+                case HONEY, CHOCOLATE -> {
+                    world.playSound(null, pos, ModSoundEvents.LIGHT_WATER_FLOW, SoundCategory.AMBIENT, 0.05f, 0.75f);
+                    spawnSmallLiquidSpray(world, random, contents, x, landingY, z, 2, 0.055D, 0.105D);
+                }
+                default -> {
                 }
             }
+        }
+    }
+
+    private void spawnWaterSplash(World world, Random random, double x, double y, double z, int amount, double upwardVelocity) {
+        for (int i = 0; i < amount; i++) {
+            double velocityX = (random.nextDouble() - 0.5D) * 0.045D;
+            double velocityY = upwardVelocity + random.nextDouble() * 0.10D;
+            double velocityZ = (random.nextDouble() - 0.5D) * 0.045D;
+            world.addParticle(ParticleTypes.SPLASH, false, x, y, z, velocityX, velocityY, velocityZ);
+        }
+    }
+
+    private void spawnSmallLiquidSpray(World world, Random random, ContainsBlock contents, double x, double y, double z, int amount, double upwardVelocity, double horizontalSpread) {
+        ItemStack particleStack = ModLiquidCompat.getSmallVisibleLiquidParticleStack(contents);
+        if (particleStack.isEmpty()) return;
+
+        ItemStackParticleEffect particle = new ItemStackParticleEffect(ParticleTypes.ITEM, particleStack);
+        for (int i = 0; i < amount; i++) {
+            double velocityX = (random.nextDouble() - 0.5D) * horizontalSpread;
+            double velocityY = upwardVelocity + random.nextDouble() * 0.08D;
+            double velocityZ = (random.nextDouble() - 0.5D) * horizontalSpread;
+            world.addParticle(particle, false, x, y, z, velocityX, velocityY, velocityZ);
         }
     }
 
@@ -180,13 +218,15 @@ public class FountainSpoutBlock extends WallMountedBlock {
 
         ContainsBlock contains = state.get(CONTAINS);
 
+        spawnScheduledSpoutParticles(world, state, pos, random, contains);
+
         // Attempt to transfer liquid
-        if (contains != ContainsBlock.NONE && canPullLiquid(stateBehind) && canPourLiquidBelow(stateBelow)) {
+        if (contains != ContainsBlock.NONE && canPullLiquid(stateBehind) && canPourLiquidBelow(stateBelow, contains)) {
 
             // Pour into block below
             if (stateBelow.getBlock() instanceof FountainBlock) {
                 world.setBlockState(posBelow, stateBelow.with(CONTAINS, contains), 3);
-            } else if (stateBelow.isOf(Blocks.CAULDRON)) {
+            } else if (stateBelow.isOf(Blocks.CAULDRON) && ModLiquidCompat.canUseVanillaCauldron(contains)) {
                 BlockState filledCauldron = contains == ContainsBlock.WATER
                         ? Blocks.WATER_CAULDRON.getDefaultState().with(Properties.LEVEL_3, 3)
                         : Blocks.LAVA_CAULDRON.getDefaultState();
@@ -198,6 +238,8 @@ public class FountainSpoutBlock extends WallMountedBlock {
                 world.setBlockState(posBehind, stateBehind.with(CONTAINS, ContainsBlock.NONE), 3);
             } else if (stateBehind.isOf(Blocks.WATER_CAULDRON) || stateBehind.isOf(Blocks.LAVA_CAULDRON)) {
                 world.setBlockState(posBehind, Blocks.CAULDRON.getDefaultState(), 3);
+            } else if (ModLiquidCompat.getCreateLiquidFromSource(stateBehind) != ContainsBlock.NONE) {
+                world.setBlockState(posBehind, Blocks.AIR.getDefaultState(), 3);
             }
 
         } else if (!ModBlockUtilities.isEntityObstructing(world, pos)
@@ -205,19 +247,75 @@ public class FountainSpoutBlock extends WallMountedBlock {
                 && contains != ContainsBlock.NONE) {
             elongate(world, pos);
         }
+
+        BlockState currentState = world.getBlockState(pos);
+        if (currentState.getBlock() == this
+                && currentState.contains(CONTAINS)
+                && currentState.get(CONTAINS) != ContainsBlock.NONE) {
+            world.scheduleBlockTick(pos, this, 4);
+        }
+    }
+
+    private void spawnScheduledSpoutParticles(ServerWorld world, BlockState state, BlockPos pos, Random random, ContainsBlock contents) {
+        if (contents == ContainsBlock.NONE || state.get(FACE) != BlockFace.FLOOR) return;
+
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 0.475;
+        double z = pos.getZ() + 0.5;
+
+        switch (contents) {
+            case WATER -> spawnServerWaterSplash(world, random, x, y, z, 5, 0.30D, 0.03D);
+            case LAVA -> spawnServerLavaSpark(world, random, x, y, z);
+            case HONEY, CHOCOLATE -> spawnServerSmallLiquidSpray(world, random, contents, x, y, z, 4, 0.34D, 0.010D);
+            default -> {
+            }
+        }
+    }
+
+    private void spawnServerWaterSplash(ServerWorld world, Random random, double x, double y, double z, int amount, double upwardVelocity, double horizontalSpread) {
+        for (int i = 0; i < amount; i++) {
+            double velocityX = (random.nextDouble() - 0.5D) * horizontalSpread;
+            double velocityY = upwardVelocity + random.nextDouble() * 0.08D;
+            double velocityZ = (random.nextDouble() - 0.5D) * horizontalSpread;
+            world.spawnParticles(ParticleTypes.SPLASH, x, y, z, 0, velocityX, velocityY, velocityZ, 1.0D);
+        }
+    }
+
+    private void spawnServerLavaSpark(ServerWorld world, Random random, double x, double y, double z) {
+        // Keep the nicer narrow upward spark stream, but trim density by roughly 20%.
+        if (random.nextInt(5) == 0) return;
+
+        double velocityX = (random.nextDouble() - 0.5D) * 0.01D;
+        double velocityY = 0.24D + random.nextDouble() * 0.07D;
+        double velocityZ = (random.nextDouble() - 0.5D) * 0.01D;
+        world.spawnParticles(ParticleTypes.LAVA, x, y, z, 0, velocityX, velocityY, velocityZ, 1.0D);
+    }
+
+    private void spawnServerSmallLiquidSpray(ServerWorld world, Random random, ContainsBlock contents, double x, double y, double z, int amount, double upwardVelocity, double horizontalSpread) {
+        ItemStack particleStack = ModLiquidCompat.getSmallVisibleLiquidParticleStack(contents);
+        if (particleStack.isEmpty()) return;
+
+        ItemStackParticleEffect particle = new ItemStackParticleEffect(ParticleTypes.ITEM, particleStack);
+        for (int i = 0; i < amount; i++) {
+            double velocityX = (random.nextDouble() - 0.5D) * horizontalSpread;
+            double velocityY = upwardVelocity + random.nextDouble() * 0.08D;
+            double velocityZ = (random.nextDouble() - 0.5D) * horizontalSpread;
+            world.spawnParticles(particle, x, y, z, 0, velocityX, velocityY, velocityZ, 1.0D);
+        }
     }
 
     private boolean canPullLiquid(BlockState state) {
         Block block = state.getBlock();
         return block instanceof FountainBlock
                 || (block == Blocks.WATER_CAULDRON && state.get(Properties.LEVEL_3) == 3)
-                || block == Blocks.LAVA_CAULDRON;
+                || block == Blocks.LAVA_CAULDRON
+                || ModLiquidCompat.getCreateLiquidFromSource(state) != ContainsBlock.NONE;
     }
 
-    private boolean canPourLiquidBelow(BlockState state) {
+    private boolean canPourLiquidBelow(BlockState state, ContainsBlock contents) {
         Block block = state.getBlock();
-        return (block instanceof FountainBlock && state.get(CONTAINS) == ContainsBlock.NONE)
-                || block == Blocks.CAULDRON;
+        return block instanceof FountainBlock && state.get(CONTAINS) == ContainsBlock.NONE
+                || block == Blocks.CAULDRON && ModLiquidCompat.canUseVanillaCauldron(contents);
     }
 
     @Override

@@ -5,7 +5,9 @@ import net.minecraft.util.StringIdentifiable;
 public enum ContainsBlock implements StringIdentifiable {
     NONE("none"),
     WATER("water"),
-    LAVA("lava");
+    LAVA("lava"),
+    HONEY("honey"),
+    CHOCOLATE("chocolate");
 
     private final String name;
 

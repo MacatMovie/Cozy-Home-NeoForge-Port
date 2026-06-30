@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/warped_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/warped_lamp",
     "particle": "minecraft:block/warped_planks"

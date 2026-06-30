@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/desk/template_desk",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "cozyhome:block/drawer/acacia_drawer_bottom",
     "inner_side": "cozyhome:block/drawer/acacia_drawer_side_inner",

@@ -174,7 +174,7 @@ public class TelescopeBlock extends BlockWithEntity implements Waterloggable, Se
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         boolean isDay = world.isDay();
         if (!player.isSneaking()) {
-            SeatBlock.sitDown(state, world, pos, player);
+            sitDownAndAimFromPlayer(state, world, pos, player);
             return ActionResult.SUCCESS;
         } else {
             if (isDay) {
@@ -198,6 +198,42 @@ public class TelescopeBlock extends BlockWithEntity implements Waterloggable, Se
             }
         }
         return super.onUse(state, world, pos, player, hit);
+    }
+
+    private void sitDownAndAimFromPlayer(BlockState state, World world, BlockPos pos, PlayerEntity player) {
+        if (world.isClient || state.get(TRIGGERED)) {
+            return;
+        }
+
+        world.setBlockState(pos, state.with(TRIGGERED, true));
+
+        if (world.getBlockEntity(pos) instanceof TelescopeBlockEntity telescopeBlockEntity) {
+            telescopeBlockEntity.setYaw(getModelYawForPlayerYaw(state, player.getYaw()));
+            telescopeBlockEntity.setPitch(-player.getPitch());
+        }
+
+        SeatEntity seat = new SeatEntity(ModEntities.SEAT_ENTITY, world);
+        seat.setPosition(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f);
+        seat.setYaw(player.getYaw());
+        seat.setAngles(player.getYaw(), 0);
+
+        world.spawnEntity(seat);
+        player.startRiding(seat);
+    }
+
+    public static float getModelYawForPlayerYaw(BlockState state, float playerYaw) {
+        return playerYaw - getRenderBaseYaw(state);
+    }
+
+    private static float getRenderBaseYaw(BlockState state) {
+        Direction facing = state.get(FACING);
+        return switch (facing) {
+            case NORTH -> 0;
+            case SOUTH -> 180;
+            case WEST -> -90;
+            case EAST -> 90;
+            default -> 0;
+        };
     }
 
     private String getMoonSymbol(int phase) {
@@ -246,7 +282,9 @@ public class TelescopeBlock extends BlockWithEntity implements Waterloggable, Se
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options) {
         super.appendTooltip(stack, context, tooltip, options);
         tooltip.add(ScreenTexts.EMPTY);
-        tooltip.add(Text.translatable("tooltip.cozyhome.interact_with_hand_at_night").formatted(Formatting.GRAY));
+        tooltip.add(Text.translatable("tooltip.cozyhome.interact_with_hand").formatted(Formatting.GRAY));
+        tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.telescope_aim")));
+        tooltip.add(Text.translatable("tooltip.cozyhome.interact_with_hand_while_sneaking_at_night").formatted(Formatting.GRAY));
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.lunar_tips")));
     }
 

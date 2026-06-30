@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/bathtub/bathtub_front",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bottom": "cozyhome:block/bathtub/nether_brick_bathtub_bottom",
     "front": "cozyhome:block/bathtub/nether_brick_bathtub_front",

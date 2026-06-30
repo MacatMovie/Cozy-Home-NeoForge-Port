@@ -56,18 +56,31 @@ public class SeatEntity extends Entity {
         super.tick();
         World world = this.getWorld();
         Entity entity = this.getFirstPassenger();
-        // Delete the entity if no player is riding it
+        BlockState state = world.getBlockState(this.getBlockPos());
+
+        // Remove the invisible seat if the block it belongs to was broken, or if nobody is riding it anymore.
+        if (!(state.getBlock() instanceof SeatBlock)) {
+            if (entity != null) {
+                entity.stopRiding();
+            }
+            this.remove(RemovalReason.DISCARDED);
+            return;
+        }
+        if (entity == null) {
+            this.remove(RemovalReason.DISCARDED);
+            return;
+        }
+
         if (entity instanceof LivingEntity livingEntity) {
-            if (world.getBlockState(getBlockPos()).getBlock() instanceof BathTubBlock && world.getBlockState(getBlockPos().down()).getBlock() == Blocks.MAGMA_BLOCK) {
+            if (state.getBlock() instanceof BathTubBlock && world.getBlockState(getBlockPos().down()).getBlock() == Blocks.MAGMA_BLOCK) {
                 livingEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0)); // 3 seconds (60 ticks), level 1
             }
             // Aiming the telescope
             if (isOffsettingBlock()) {
                 if (this.getWorld().getBlockEntity(this.getBlockPos()) instanceof TelescopeBlockEntity telescopeBlockEntity) {
-                    BlockState telescopeBlockState = this.getWorld().getBlockState(this.getBlockPos());
-                    telescopeBlockEntity.setYaw(livingEntity.getYaw() + 90);
+                    telescopeBlockEntity.setYaw(TelescopeBlock.getModelYawForPlayerYaw(state, livingEntity.getYaw()));
                     telescopeBlockEntity.setPitch(-livingEntity.getPitch());
-                    TelescopeBlock.isFacingMoon(world, telescopeBlockState, getBlockPos(), livingEntity.getYaw(), -livingEntity.getPitch());
+                    TelescopeBlock.isFacingMoon(world, state, getBlockPos(), livingEntity.getYaw(), -livingEntity.getPitch());
                     telescopeBlockEntity.markDirty();
                 }
             }
@@ -99,7 +112,7 @@ public class SeatEntity extends Entity {
     public void remove(RemovalReason reason) {
         World world = this.getWorld();
         BlockPos pos = this.getBlockPos();
-        if (world.getBlockState(pos).getBlock() instanceof SeatBlock) {
+        if (world.getBlockState(pos).getBlock() instanceof SeatBlock && !(world.getBlockState(pos).getBlock() instanceof BathTubBlock)) {
             BlockState state = world.getBlockState(pos);
             world.setBlockState(pos, state.with(Properties.TRIGGERED, false));
         }

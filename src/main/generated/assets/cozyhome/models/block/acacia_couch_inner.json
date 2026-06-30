@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/couch/couch_inner",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/couch/acacia_couch",
     "particle": "minecraft:block/acacia_planks"

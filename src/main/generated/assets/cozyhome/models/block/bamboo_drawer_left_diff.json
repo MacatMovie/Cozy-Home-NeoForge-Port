@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/drawer/template_drawer_left_diff",
+  "render_type": "minecraft:cutout",
   "textures": {
     "back": "cozyhome:block/drawer/bamboo_drawer_back_side",
     "bottom": "cozyhome:block/drawer/bamboo_drawer_bottom",

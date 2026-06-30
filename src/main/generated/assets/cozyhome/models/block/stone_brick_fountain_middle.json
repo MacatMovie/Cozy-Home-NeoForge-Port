@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/fountain/template_fountain_middle",
+  "render_type": "minecraft:translucent",
   "textures": {
     "all": "cozyhome:block/fountain/stone_brick_fountain",
     "particle": "minecraft:block/stone_bricks"

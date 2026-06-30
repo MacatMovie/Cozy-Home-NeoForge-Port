@@ -1,7 +1,9 @@
 package net.luckystudio.cozyhome.block.custom.fountains;
 
 import com.mojang.serialization.MapCodec;
+import net.neoforged.fml.ModList;
 import net.luckystudio.cozyhome.block.custom.horizontal_connecting_blocks.AbstractHorizontalConnectingBlock;
+import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.AllSidesConnectingBlock;
@@ -75,20 +77,16 @@ public class FountainBlock extends AbstractHorizontalConnectingBlock implements 
     @Override
     protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         ContainsBlock contents = state.get(CONTAINS);
-        if (stack.getItem() == Items.WATER_BUCKET) {
+        ContainsBlock bucketContents = ModLiquidCompat.getLiquidFromBucket(stack.getItem());
+        if (bucketContents != ContainsBlock.NONE) {
             player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.BUCKET)));
-            return changeState(state, ContainsBlock.WATER, SoundEvents.ITEM_BUCKET_EMPTY, world, pos, player);
-        } else if (stack.getItem() == Items.LAVA_BUCKET) {
-            player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.BUCKET)));
-            return changeState(state, ContainsBlock.LAVA, SoundEvents.ITEM_BUCKET_EMPTY_LAVA, world, pos, player);
+            return changeState(state, bucketContents, ModLiquidCompat.getBucketEmptySound(bucketContents), world, pos, player);
         } else if (contents != ContainsBlock.NONE) {
             if (stack.getItem() == Items.BUCKET) {
-                if (contents == ContainsBlock.WATER) {
-                    player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.WATER_BUCKET)));
-                    return changeState(state, ContainsBlock.NONE, SoundEvents.ITEM_BUCKET_FILL, world, pos, player);
-                } else if (contents == ContainsBlock.LAVA) {
-                    player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.LAVA_BUCKET)));
-                    return changeState(state, ContainsBlock.NONE, SoundEvents.ITEM_BUCKET_FILL_LAVA, world, pos, player);
+                ItemStack filledBucket = ModLiquidCompat.getFilledBucket(contents);
+                if (!filledBucket.isEmpty()) {
+                    player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, filledBucket));
+                    return changeState(state, ContainsBlock.NONE, ModLiquidCompat.getBucketFillSound(contents), world, pos, player);
                 }
             } else {
                 return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -154,6 +152,10 @@ public class FountainBlock extends AbstractHorizontalConnectingBlock implements 
         tooltip.add(Text.translatable("tooltip.cozyhome.block.can_hold").formatted(Formatting.GRAY));
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("block.minecraft.water")));
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("block.minecraft.lava")));
+        if (ModList.get().isLoaded("create")) {
+            tooltip.add(ModScreenTexts.entry().append(Text.translatable("fluid.create.honey")));
+            tooltip.add(ModScreenTexts.entry().append(Text.translatable("fluid.create.chocolate")));
+        }
     }
 
     @Override
@@ -170,14 +172,10 @@ public class FountainBlock extends AbstractHorizontalConnectingBlock implements 
 
     // Spill out liquids when the block is destroyed
     private static void onBlockDestroyed(World world, BlockState state, BlockPos pos) {
-            if (state.get(CONTAINS) == ContainsBlock.WATER) {
-                FluidState fluidState = Fluids.FLOWING_WATER.getDefaultState().with(Properties.LEVEL_1_8, 4);
-                world.setBlockState(pos, fluidState.getBlockState());
-            }
-            if (state.get(CONTAINS) == ContainsBlock.LAVA) {
-                FluidState fluidState = Fluids.FLOWING_LAVA.getDefaultState().with(Properties.LEVEL_1_8, 4);
-                world.setBlockState(pos, fluidState.getBlockState());
-            }
+        ContainsBlock contents = state.get(CONTAINS);
+        if (contents != ContainsBlock.NONE) {
+            world.setBlockState(pos, ModLiquidCompat.getSpilledFluidState(contents));
+        }
     }
 
     @Override

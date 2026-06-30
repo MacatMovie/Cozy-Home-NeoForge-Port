@@ -342,6 +342,20 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .offerTo(exporter);
     }
 
+    public static void offerPaintBrushRecipe(RecipeExporter exporter) {
+        ShapedRecipeJsonBuilder.create(
+                        RecipeCategory.TOOLS,
+                        ModItems.PAINT_BRUSH, 1)
+                .pattern("###")
+                .pattern(" @ ")
+                .pattern(" C ")
+                .input('#', Items.FEATHER)
+                .input('@', Items.COPPER_INGOT)
+                .input('C', Items.STICK)
+                .criterion(hasItem(Items.COPPER_INGOT), conditionsFromItem(Items.COPPER_INGOT))
+                .offerTo(exporter);
+    }
+
     @Override
     public void generate(RecipeExporter exporter) {
 
@@ -675,6 +689,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         offerCushionRecipe(exporter, ModItems.CUSHION, Blocks.WHITE_WOOL, Items.STRING);
         offerCushionRecipe(exporter, ModItems.HAY_CUSHION, Blocks.HAY_BLOCK, Items.STRING);
 
+        offerPaintBrushRecipe(exporter);
         offerTelescopeRecipe(exporter);
     }
 }

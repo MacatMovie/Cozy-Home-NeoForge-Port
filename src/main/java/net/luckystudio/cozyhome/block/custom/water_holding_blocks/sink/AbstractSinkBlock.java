@@ -3,6 +3,7 @@ package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
 import net.neoforged.fml.ModList;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.AbstractWaterHoldingBlockEntity;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
+import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
@@ -85,8 +86,9 @@ public abstract class AbstractSinkBlock extends BlockWithEntity implements Water
 
         // --- 1. Filling a bucket from a full block ---
         if (item == Items.BUCKET && level == 3 && contents != ContainsBlock.NONE) {
-            ItemStack filledBucket = contents == ContainsBlock.WATER ? new ItemStack(Items.WATER_BUCKET) : new ItemStack(Items.LAVA_BUCKET);
-            SoundEvent soundEvent = contents == ContainsBlock.WATER ? SoundEvents.ITEM_BUCKET_FILL : SoundEvents.ITEM_BUCKET_FILL_LAVA;
+            ItemStack filledBucket = ModLiquidCompat.getFilledBucket(contents);
+            if (filledBucket.isEmpty()) return WaterHoldingBlock.toggleSwitch(state, world, pos, player);
+            SoundEvent soundEvent = ModLiquidCompat.getBucketFillSound(contents);
             player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, filledBucket));
             player.incrementStat(Stats.USE_CAULDRON);
             player.incrementStat(Stats.USED.getOrCreateStat(item));
@@ -97,9 +99,10 @@ public abstract class AbstractSinkBlock extends BlockWithEntity implements Water
         }
 
         // --- 2. Pouring water/lava bucket into the block ---
-        if ((item == Items.WATER_BUCKET || item == Items.LAVA_BUCKET) && level < 3) {
-            ContainsBlock newContents = item == Items.WATER_BUCKET ? ContainsBlock.WATER : ContainsBlock.LAVA;
-            SoundEvent soundEvent = newContents == ContainsBlock.WATER ? SoundEvents.ITEM_BUCKET_EMPTY : SoundEvents.ITEM_BUCKET_EMPTY_LAVA;
+        ContainsBlock bucketContents = ModLiquidCompat.getLiquidFromBucket(item);
+        if (bucketContents != ContainsBlock.NONE && level < 3) {
+            ContainsBlock newContents = bucketContents;
+            SoundEvent soundEvent = ModLiquidCompat.getBucketEmptySound(newContents);
             player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.BUCKET)));
             player.incrementStat(Stats.FILL_CAULDRON);
             player.incrementStat(Stats.USED.getOrCreateStat(item));
@@ -183,32 +186,22 @@ public abstract class AbstractSinkBlock extends BlockWithEntity implements Water
     }
 
     @Override
-    public void addLiquid(BlockState state, World world, BlockPos pos, BlockState pullState, Direction pullDirection) {
+    public void addLiquid(BlockState state, World world, BlockPos pos, BlockState pullState, BlockPos pullPos) {
         int level = state.get(LEVEL);
-        int newLevel = Math.min(3, level + 1); // ensures level never goes above 2
-        ContainsBlock contains;
-        if (pullState.getFluidState().isIn(FluidTags.WATER) || pullState.contains(Properties.WATERLOGGED) && pullState.get(Properties.WATERLOGGED)) {
-            contains = ContainsBlock.WATER;
-            world.setBlockState(pos, state.with(LEVEL, newLevel).with(CONTAINS, contains), 3);
-            return;
-        }
-        if (pullState.getFluidState().isIn(FluidTags.LAVA)) {
-            world.setBlockState(pos.offset(pullDirection), Blocks.AIR.getDefaultState(), 3);
-            contains = ContainsBlock.LAVA;
-            world.setBlockState(pos, state.with(LEVEL, 3).with(CONTAINS, contains), 3);
-            return;
-        }
+        int newLevel = Math.min(3, level + 1);
+        ContainsBlock contains = ModLiquidCompat.getLiquidFromSource(pullState);
+        if (contains == ContainsBlock.NONE || !ModLiquidCompat.isValidLiquidSource(pullState, world)) return;
+
         if (pullState.getBlock() == Blocks.WATER_CAULDRON) {
-            LeveledCauldronBlock.decrementFluidLevel(pullState, world, pos.offset(pullDirection));
-            contains = ContainsBlock.WATER;
-            world.setBlockState(pos, state.with(LEVEL, newLevel).with(CONTAINS, contains), 3);
-            return;
+            LeveledCauldronBlock.decrementFluidLevel(pullState, world, pullPos);
+        } else if (pullState.getBlock() == Blocks.LAVA_CAULDRON) {
+            world.setBlockState(pullPos, Blocks.CAULDRON.getDefaultState(), 3);
+        } else if (ModLiquidCompat.shouldConsumeSourceBlock(contains)) {
+            world.setBlockState(pullPos, Blocks.AIR.getDefaultState(), 3);
         }
-        if (pullState.getBlock() == Blocks.LAVA_CAULDRON) {
-            world.setBlockState(pos.offset(pullDirection), Blocks.CAULDRON.getDefaultState(), 3);
-            contains = ContainsBlock.LAVA;
-            world.setBlockState(pos, state.with(LEVEL, 3).with(CONTAINS, contains), 3);
-        }
+
+        int targetLevel = ModLiquidCompat.fillsSinkImmediately(contains) ? 3 : newLevel;
+        world.setBlockState(pos, state.with(LEVEL, targetLevel).with(CONTAINS, contains), 3);
     }
 
     @Override
@@ -226,15 +219,14 @@ public abstract class AbstractSinkBlock extends BlockWithEntity implements Water
     }
 
     @Override
-    public Direction pullingDirection(BlockState state, World world, BlockPos pos) {
-        for (Direction direction : getDirectionsToPull(state)) {
-            BlockPos offsetPos = pos.offset(direction);
-            BlockState offsetState = world.getBlockState(offsetPos);
-            if (offsetState.getFluidState().isIn(FluidTags.WATER) || offsetState.getFluidState().isIn(FluidTags.LAVA) || offsetState.getBlock() == Blocks.WATER_CAULDRON || offsetState.getBlock() == Blocks.LAVA_CAULDRON) {
-                return direction;
-            }
-        }
-        return null;
+    public List<BlockPos> getPositionsToPull(BlockState state, World world, BlockPos pos) {
+        Direction behind = state.get(FACING);
+        return List.of(
+                pos.offset(behind),
+                pos.offset(behind, 2),
+                pos.down(),
+                pos.down(2)
+        );
     }
 
     // Handles entity effects based on the block’s fill state (LAVA, POWDER_SNOW, WATER)

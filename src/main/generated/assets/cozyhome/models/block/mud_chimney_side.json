@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/chimney/template_chimney_middle",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/bricks",
     "side": "cozyhome:block/chimney/mud_chimney_middle"

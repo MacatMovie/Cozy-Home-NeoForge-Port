@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/sink/sink",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bottom": "cozyhome:block/sink/andesite_sink_bottom",
     "extra": "cozyhome:block/faucet/iron_faucet",

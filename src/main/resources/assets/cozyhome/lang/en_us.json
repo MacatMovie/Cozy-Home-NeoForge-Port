@@ -287,6 +287,7 @@
   "tooltip.cozyhome.interact_with_empty_hand": "Interact with Empty Hand:",
   "tooltip.cozyhome.interact_with_hand_while_sneaking": "Interact with Hand While Sneaking:",
   "tooltip.cozyhome.interact_with_hand_at_night": "Interact with Hand At Night:",
+  "tooltip.cozyhome.interact_with_hand_while_sneaking_at_night": "Interact with Hand While Sneaking At Night:",
   "tooltip.cozyhome.interact_with_dye": "Interact with Dye:",
   "tooltip.cozyhome.interact_with_cushion": "Interact with Cushion:",
   "tooltip.cozyhome.interact_with_soup": "Interact with Soup:",
@@ -298,8 +299,9 @@
   "tooltip.cozyhome.adds_cushion": "Adds a Styled Cushion to the Block",
   "tooltip.cozyhome.tells_time": "Tells Time",
   "tooltip.cozyhome.on_interacted_with_dyeable_block": "Interacted With Dyeable Block:",
-  "tooltip.cozyhome.pulls_water_from": "Pulls Water From:",
+  "tooltip.cozyhome.pulls_water_from": "Pulls Liquid From:",
   "tooltip.cozyhome.lunar_tips": "Learn interesting facts about the lunar cycles",
+  "tooltip.cozyhome.telescope_aim": "Look through and aim the telescope",
   "tooltip.cozyhome.can_tuck_into_certain_blocks": "Can Tuck into certain Blocks",
   "tooltip.cozyhome.block.can_hold": "Can Hold: ",
   "tooltip.cozyhome.dyeable": "§7Dyeable",
@@ -361,5 +363,8 @@
   "cozyhome.color.magenta": "Magenta",
   "cozyhome.color.pink": "Pink",
   "cozyhome.custom_colored": "Custom Colored",
-  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block"
+  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block",
+  "message.cozyhome.needs_liquid_source_nearby": "Needs liquid 1-2 blocks behind/below; behind wall or below floor works.",
+  "message.cozyhome.liquid_flow_on": "Liquid Flow: On",
+  "message.cozyhome.liquid_flow_off": "Liquid Flow: Off"
 }

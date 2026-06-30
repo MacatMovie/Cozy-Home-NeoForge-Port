@@ -58,26 +58,8 @@ public class ModBlockUtilities {
 
     public static int getColorFromContainsState(BlockState state, BlockRenderView world, BlockPos pos) {
         if (state.get(ModProperties.CONTAINS) == ContainsBlock.WATER){
-            return brightenWaterColor(BiomeColors.getWaterColor(world, pos));
+            return BiomeColors.getWaterColor(world, pos);
         }
         return -17170434;
-    }
-
-    private static int brightenWaterColor(int color) {
-        // These water surfaces are model faces using the vanilla still-water texture, not real translucent water.
-        // Brighten the biome water tint a bit so sinks, tubs, and fountains do not look muddy/gray.
-        return blendTowardWhite(color, 0.30f);
-    }
-
-    private static int blendTowardWhite(int color, float amount) {
-        int red = (color >> 16) & 255;
-        int green = (color >> 8) & 255;
-        int blue = color & 255;
-
-        red += Math.round((255 - red) * amount);
-        green += Math.round((255 - green) * amount);
-        blue += Math.round((255 - blue) * amount);
-
-        return (red << 16) | (green << 8) | blue;
     }
 }

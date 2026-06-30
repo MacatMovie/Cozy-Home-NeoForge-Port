@@ -34,7 +34,7 @@ public class TelescopeModel extends Model {
 	}
 
 	public void setRotations(float yaw, float pitch) {
-		this.holder.yaw = (float) Math.toRadians(yaw);  // Rotate the yaw part
+		this.holder.yaw = (float) Math.toRadians(yaw + 180.0F);  // The model's telescope head points backwards by default, so flip the visual yaw 180°.
 		this.head.pitch = (float) Math.toRadians(pitch);  // Rotate the pitch part
 	}
 }

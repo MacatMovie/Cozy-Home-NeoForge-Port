@@ -33,6 +33,40 @@
         "contains": "lava",
         "has_under": "true"
       }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_falling"
+      },
+      "when": {
+        "contains": "honey"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_falling"
+      },
+      "when": {
+        "contains": "chocolate"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_landing"
+      },
+      "when": {
+        "contains": "honey",
+        "has_under": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_landing"
+      },
+      "when": {
+        "contains": "chocolate",
+        "has_under": "true"
+      }
     }
   ]
 }

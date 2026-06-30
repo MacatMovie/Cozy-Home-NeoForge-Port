@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/crimson_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/crimson_lamp_on",
     "particle": "minecraft:block/crimson_planks"

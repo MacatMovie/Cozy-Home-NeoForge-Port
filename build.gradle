@@ -1,5 +1,5 @@
 plugins {
-	id 'dev.architectury.loom' version '1.7.435'
+	id 'dev.architectury.loom' version '1.10.455'
 	id 'architectury-plugin' version '3.4.164'
 	id 'maven-publish'
 }
@@ -59,8 +59,8 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
 }
 
-// Keep release jars named like: CozyHome-NeoForge-1.21.1-v1.1.21.jar
-// rather than Gradle's default CozyHome-NeoForge-1.21.1-v1.1.21-1.1.21.jar.
+// Keep release jars named like: CozyHome-NeoForge-1.21.1-v1.1.22.jar
+// rather than Gradle's default CozyHome-NeoForge-1.21.1-v1.1.22-1.1.22.jar.
 tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
 	archiveVersion.set("")
 }

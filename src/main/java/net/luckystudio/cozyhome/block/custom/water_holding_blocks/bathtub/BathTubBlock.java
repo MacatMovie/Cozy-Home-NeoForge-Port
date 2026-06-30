@@ -2,11 +2,14 @@ package net.luckystudio.cozyhome.block.custom.water_holding_blocks.bathtub;
 
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
+import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.block.util.enums.DoubleLongPart;
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
+import net.luckystudio.cozyhome.entity.ModEntities;
+import net.luckystudio.cozyhome.entity.custom.SeatEntity;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
@@ -33,6 +36,7 @@ import net.minecraft.util.*;
 import net.minecraft.util.function.BooleanBiFunction;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
@@ -207,8 +211,9 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
 
         // --- 1. Filling a bucket from a full block ---
         if (item == Items.BUCKET && level >= 1) {
-            ItemStack filledBucket = contents == ContainsBlock.WATER ? new ItemStack(Items.WATER_BUCKET) : new ItemStack(Items.LAVA_BUCKET);
-            SoundEvent soundEvent = contents == ContainsBlock.WATER ? SoundEvents.ITEM_BUCKET_FILL : SoundEvents.ITEM_BUCKET_FILL_LAVA;
+            ItemStack filledBucket = ModLiquidCompat.getFilledBucket(contents);
+            if (filledBucket.isEmpty()) return sitDownInBathtub(state, world, pos, player);
+            SoundEvent soundEvent = ModLiquidCompat.getBucketFillSound(contents);
             player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, filledBucket));
             player.incrementStat(Stats.USE_CAULDRON);
             player.incrementStat(Stats.USED.getOrCreateStat(item));
@@ -225,15 +230,16 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
         }
 
         // --- 2. Pouring water/lava bucket into the block ---
-        if ((item == Items.WATER_BUCKET || item == Items.LAVA_BUCKET) && level < 2) {
-            ContainsBlock newContents = item == Items.WATER_BUCKET ? ContainsBlock.WATER : ContainsBlock.LAVA;
+        ContainsBlock bucketContents = ModLiquidCompat.getLiquidFromBucket(item);
+        if (bucketContents != ContainsBlock.NONE && level < 2) {
+            ContainsBlock newContents = bucketContents;
 
             // Prevent mixing fluids
             if (contents != ContainsBlock.NONE && contents != newContents) {
-                return SeatBlock.sitDown(state, world, pos, player);
+                return sitDownInBathtub(state, world, pos, player);
             }
 
-            SoundEvent soundEvent = newContents == ContainsBlock.WATER ? SoundEvents.ITEM_BUCKET_EMPTY : SoundEvents.ITEM_BUCKET_EMPTY_LAVA;
+            SoundEvent soundEvent = ModLiquidCompat.getBucketEmptySound(newContents);
             player.setStackInHand(hand, ItemUsage.exchangeStack(stack, player, new ItemStack(Items.BUCKET)));
             player.incrementStat(Stats.FILL_CAULDRON);
             player.incrementStat(Stats.USED.getOrCreateStat(item));
@@ -243,7 +249,7 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
             world.emitGameEvent(null, GameEvent.FLUID_PLACE, pos);
             return ItemActionResult.SUCCESS;
         }
-        return SeatBlock.sitDown(state, world, pos, player);
+        return sitDownInBathtub(state, world, pos, player);
     }
 
     @Nullable
@@ -262,6 +268,28 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
                 world.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + 0.5 + randomOffset, pos.getY() + getLiquidLevelHeight(state), pos.getZ() + 0.5 + randomOffset, 0.0, 0.0, 0.0);
             }
         }
+    }
+
+
+    private ItemActionResult sitDownInBathtub(BlockState state, World world, BlockPos pos, PlayerEntity player) {
+        if (world.isClient) return ItemActionResult.SUCCESS;
+
+        // Bathtubs use Properties.TRIGGERED as the water-flow valve state, so they cannot use
+        // SeatBlock.sitDown(). That helper also uses TRIGGERED as an occupied-seat flag, which
+        // prevents sitting while the valve is on and can accidentally turn the water flow off
+        // when dismounting. Use a seat entity without changing the bathtub's valve state instead.
+        Box seatBox = new Box(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1);
+        boolean occupied = !world.getOtherEntities(null, seatBox, entity -> entity instanceof SeatEntity).isEmpty();
+        if (occupied) return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        SeatEntity seat = new SeatEntity(ModEntities.SEAT_ENTITY, world);
+        seat.setPosition(pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f);
+        seat.setYaw(getSeatRotation(state, world, pos));
+        seat.setAngles(getSeatRotation(state, world, pos), 0);
+
+        world.spawnEntity(seat);
+        player.startRiding(seat);
+        return ItemActionResult.SUCCESS;
     }
 
     @Override
@@ -335,6 +363,16 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
     }
 
     @Override
+    public void setTriggered(BlockState state, World world, BlockPos pos, boolean triggered) {
+        world.setBlockState(pos, state.with(TRIGGERED, triggered), Block.NOTIFY_ALL);
+        BlockPos otherPartPos = getOtherPartPos(state, pos);
+        BlockState otherPartState = world.getBlockState(otherPartPos);
+        if (otherPartState.isOf(this)) {
+            world.setBlockState(otherPartPos, otherPartState.with(TRIGGERED, triggered), Block.NOTIFY_ALL);
+        }
+    }
+
+    @Override
     public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType type) {
         super.appendTooltip(stack, context, tooltip, type);
         tooltip.add(ScreenTexts.EMPTY);
@@ -342,6 +380,7 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.toggle_switch")));
         tooltip.add(Text.translatable("tooltip.cozyhome.pulls_water_from").formatted(Formatting.GRAY));
         tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.behind")));
+        tooltip.add(ModScreenTexts.entry().append(Text.translatable("tooltip.cozyhome.below")));
     }
 
     @Override
@@ -372,15 +411,17 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
     }
 
     @Override
-    public Direction pullingDirection(BlockState state, World world, BlockPos pos) {
-        for (Direction direction : getDirectionsToPull(state)) {
-            BlockPos offsetPos = pos.offset(direction);
-            BlockState offsetState = world.getBlockState(offsetPos);
-            if (offsetState.getFluidState().isIn(FluidTags.WATER) || offsetState.getFluidState().isIn(FluidTags.LAVA) || offsetState.getBlock() == Blocks.WATER_CAULDRON || offsetState.getBlock() == Blocks.LAVA_CAULDRON) {
-                return direction;
-            }
-        }
-        return null;
+    public List<BlockPos> getPositionsToPull(BlockState state, World world, BlockPos pos) {
+        Direction behind = state.get(FACING);
+        BlockPos otherPartPos = getOtherPartPos(state, pos);
+        return List.of(
+                pos.offset(behind),
+                pos.offset(behind, 2),
+                pos.down(),
+                pos.down(2),
+                otherPartPos.down(),
+                otherPartPos.down(2)
+        );
     }
 
     public boolean isFull(BlockState state) {
@@ -388,34 +429,18 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
     }
 
     @Override
-    public void addLiquid(BlockState state, World world, BlockPos pos, BlockState pullState, Direction pullDirection) {
+    public void addLiquid(BlockState state, World world, BlockPos pos, BlockState pullState, BlockPos pullPos) {
         int level = state.get(LEVEL);
-        int newLevel = Math.min(2, level + 1); // ensures level never goes above 2
+        int newLevel = Math.min(2, level + 1);
+        ContainsBlock contains = ModLiquidCompat.getLiquidFromSource(pullState);
+        if (contains == ContainsBlock.NONE || !ModLiquidCompat.isValidLiquidSource(pullState, world)) return;
 
-        ContainsBlock contains = ContainsBlock.NONE;
-
-        // Add  1 level of water without removing water from the block
-        if (pullState.getFluidState().isIn(FluidTags.WATER) || pullState.contains(Properties.WATERLOGGED) && pullState.get(Properties.WATERLOGGED)) {
-            contains = ContainsBlock.WATER;
+        if (pullState.getBlock() == Blocks.WATER_CAULDRON || pullState.getBlock() == Blocks.LAVA_CAULDRON) {
+            world.setBlockState(pullPos, Blocks.CAULDRON.getDefaultState(), 3);
+        } else if (ModLiquidCompat.shouldConsumeSourceBlock(contains)) {
+            world.setBlockState(pullPos, Blocks.AIR.getDefaultState(), 3);
         }
 
-        // Add 1 level of lava while removing lava from the block
-        if (pullState.getFluidState().isIn(FluidTags.LAVA)) {
-            world.setBlockState(pos.offset(pullDirection), Blocks.AIR.getDefaultState(), 3);
-            contains = ContainsBlock.LAVA;
-        }
-
-        // Adding 1 water to the block while removing water from the block
-        if (pullState.getBlock() == Blocks.WATER_CAULDRON) {
-            world.setBlockState(pos.offset(pullDirection), Blocks.CAULDRON.getDefaultState(), 3);
-            contains = ContainsBlock.WATER;
-        }
-
-        // Adding 1 lava to the block while removing lava from the block
-        if (pullState.getBlock() == Blocks.LAVA_CAULDRON) {
-            world.setBlockState(pos.offset(pullDirection), Blocks.CAULDRON.getDefaultState(), 3);
-            contains = ContainsBlock.LAVA;
-        }
         world.setBlockState(pos, state.with(LEVEL, newLevel).with(CONTAINS, contains), 3);
         world.setBlockState(getOtherPartPos(state, pos), getOtherPartState(state, world, pos).with(LEVEL, newLevel).with(CONTAINS, contains), 3);
     }

@@ -177,6 +177,128 @@
         "contains": "lava",
         "has_under": "true"
       }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_dripping"
+      },
+      "when": {
+        "contains": "honey",
+        "face": "wall",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_dripping"
+      },
+      "when": {
+        "contains": "chocolate",
+        "face": "wall",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_dripping",
+        "y": 90
+      },
+      "when": {
+        "contains": "honey",
+        "face": "wall",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_dripping",
+        "y": 90
+      },
+      "when": {
+        "contains": "chocolate",
+        "face": "wall",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_dripping",
+        "y": 180
+      },
+      "when": {
+        "contains": "honey",
+        "face": "wall",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_dripping",
+        "y": 180
+      },
+      "when": {
+        "contains": "chocolate",
+        "face": "wall",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_dripping",
+        "y": 270
+      },
+      "when": {
+        "contains": "honey",
+        "face": "wall",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_dripping",
+        "y": 270
+      },
+      "when": {
+        "contains": "chocolate",
+        "face": "wall",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_falling"
+      },
+      "when": {
+        "contains": "honey",
+        "face": "ceiling"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_falling"
+      },
+      "when": {
+        "contains": "chocolate",
+        "face": "ceiling"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_honey_landing"
+      },
+      "when": {
+        "contains": "honey",
+        "has_under": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/stream_chocolate_landing"
+      },
+      "when": {
+        "contains": "chocolate",
+        "has_under": "true"
+      }
     }
   ]
 }

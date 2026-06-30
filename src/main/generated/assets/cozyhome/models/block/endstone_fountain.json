@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/fountain/template_fountain",
+  "render_type": "minecraft:translucent",
   "textures": {
     "all": "cozyhome:block/fountain/endstone_fountain",
     "particle": "minecraft:block/end_stone"

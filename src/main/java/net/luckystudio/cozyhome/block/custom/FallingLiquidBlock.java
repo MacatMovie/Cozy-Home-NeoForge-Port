@@ -8,6 +8,9 @@ import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.minecraft.block.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.particle.BlockStateParticleEffect;
+import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
@@ -84,8 +87,7 @@ public class FallingLiquidBlock extends Block {
         BlockPos posAbove = pos.up();
         if (world.getBlockState(posAbove).contains(CONTAINS)) {
             ContainsBlock containsAbove = world.getBlockState(posAbove).get(CONTAINS);
-            if (containsAbove == ContainsBlock.LAVA) return ContainsBlock.LAVA;
-            if (containsAbove == ContainsBlock.WATER) return ContainsBlock.WATER;
+            if (containsAbove != ContainsBlock.NONE) return containsAbove;
         }
         return ContainsBlock.NONE;
     }
@@ -111,7 +113,8 @@ public class FallingLiquidBlock extends Block {
                         0);
                 return;
             }
-            if (state.get(CONTAINS) == ContainsBlock.WATER) {
+            ContainsBlock contents = state.get(CONTAINS);
+            if (contents == ContainsBlock.WATER) {
                 world.addParticle(ParticleTypes.CLOUD,
                         false,
                         pos.getX() + 0.5,
@@ -128,7 +131,33 @@ public class FallingLiquidBlock extends Block {
                         0,
                         0,
                         0);
+            } else if (contents == ContainsBlock.HONEY || contents == ContainsBlock.CHOCOLATE) {
+                spawnTexturedLiquidImpactParticles(world, random, contents,
+                        pos.getX() + 0.5,
+                        pos.getY() + 0.1,
+                        pos.getZ() + 0.5,
+                        2);
             }
+        }
+    }
+
+
+    private void spawnTexturedLiquidParticle(World world, ContainsBlock contents, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        ItemStack particleStack = net.luckystudio.cozyhome.block.util.ModLiquidCompat.getSmallVisibleLiquidParticleStack(contents);
+        if (particleStack.isEmpty()) return;
+        world.addParticle(new ItemStackParticleEffect(ParticleTypes.ITEM, particleStack), false, x, y, z, velocityX, velocityY, velocityZ);
+    }
+
+    private void spawnTexturedLiquidImpactParticles(World world, Random random, ContainsBlock contents, double x, double y, double z, int amount) {
+        ItemStack particleStack = net.luckystudio.cozyhome.block.util.ModLiquidCompat.getSmallVisibleLiquidParticleStack(contents);
+        if (particleStack.isEmpty()) return;
+
+        ItemStackParticleEffect particle = new ItemStackParticleEffect(ParticleTypes.ITEM, particleStack);
+        for (int i = 0; i < amount; i++) {
+            double velocityX = (random.nextDouble() - 0.5D) * 0.105D;
+            double velocityY = 0.055D + random.nextDouble() * 0.050D;
+            double velocityZ = (random.nextDouble() - 0.5D) * 0.105D;
+            world.addParticle(particle, false, x, y, z, velocityX, velocityY, velocityZ);
         }
     }
 
@@ -152,6 +181,16 @@ public class FallingLiquidBlock extends Block {
                 if (entity.isOnFire()) entity.extinguishWithSound();
                 world.addParticle(ParticleTypes.SPLASH,
                         false,
+                        pos.getX() + 0.5,
+                        aboveEntity,
+                        pos.getZ() + 0.5,
+                        0,
+                        0,
+                        0);
+            }
+            if (state.get(CONTAINS) == ContainsBlock.HONEY || state.get(CONTAINS) == ContainsBlock.CHOCOLATE) {
+                entity.slowMovement(state, new net.minecraft.util.math.Vec3d(0.4F, 0.75, 0.4F));
+                spawnTexturedLiquidParticle(world, state.get(CONTAINS),
                         pos.getX() + 0.5,
                         aboveEntity,
                         pos.getZ() + 0.5,

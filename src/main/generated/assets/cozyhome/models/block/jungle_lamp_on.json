@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/jungle_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/jungle_lamp_on",
     "particle": "minecraft:block/jungle_planks"

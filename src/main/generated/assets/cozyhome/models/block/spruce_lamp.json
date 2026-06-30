@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/spruce_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/spruce_lamp",
     "particle": "minecraft:block/spruce_planks"

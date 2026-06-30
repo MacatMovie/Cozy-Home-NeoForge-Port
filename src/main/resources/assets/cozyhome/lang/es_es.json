@@ -286,6 +286,7 @@
   "tooltip.cozyhome.interact_with_hand": "Interactuar con la mano:",
   "tooltip.cozyhome.interact_with_hand_while_sneaking": "Interactuar con la mano mientras te agachas:",
   "tooltip.cozyhome.interact_with_hand_at_night": "Interactuar con la mano por la noche:",
+  "tooltip.cozyhome.interact_with_hand_while_sneaking_at_night": "Interact with Hand While Sneaking At Night:",
   "tooltip.cozyhome.interact_with_dye": "Interactuar con tinte:",
   "tooltip.cozyhome.interact_with_cushion": "Interactuar con cojín:",
   "tooltip.cozyhome.sets_block_color": "Establece el color del bloque",
@@ -294,8 +295,9 @@
   "tooltip.cozyhome.adds_cushion": "Añade un cojín estilizado al bloque",
   "tooltip.cozyhome.tells_time": "Indica la hora",
   "tooltip.cozyhome.on_interacted_with_dyeable_block": "Interaccionado con un bloque teñible:",
-  "tooltip.cozyhome.pulls_water_from": "Extrae agua de:",
+  "tooltip.cozyhome.pulls_water_from": "Extrae líquido de:",
   "tooltip.cozyhome.lunar_tips": "Aprende hechos interesantes sobre los ciclos lunares",
+  "tooltip.cozyhome.telescope_aim": "Look through and aim the telescope",
   "tooltip.cozyhome.can_tuck_into_certain_blocks": "Puede esconderse en ciertos bloques",
   "tooltip.cozyhome.block.can_hold": "Puede contener: ",
   "tooltip.cozyhome.dyeable": "§7Teñible",
@@ -356,5 +358,8 @@
   "cozyhome.color.magenta": "Magenta",
   "cozyhome.color.pink": "Pink",
   "cozyhome.custom_colored": "Custom Colored",
-  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block"
+  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block",
+  "message.cozyhome.needs_liquid_source_nearby": "Necesita líquido 1-2 bloques detrás/debajo; funciona tras pared o bajo suelo.",
+  "message.cozyhome.liquid_flow_on": "Flujo de líquido: Activado",
+  "message.cozyhome.liquid_flow_off": "Flujo de líquido: Desactivado"
 }

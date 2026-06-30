@@ -286,6 +286,7 @@
   "tooltip.cozyhome.interact_with_hand": "Взаимодействие рукой:",
   "tooltip.cozyhome.interact_with_hand_while_sneaking": "Взаимодействие рукой при приседании:",
   "tooltip.cozyhome.interact_with_hand_at_night": "Взаимодействие рукой ночью:",
+  "tooltip.cozyhome.interact_with_hand_while_sneaking_at_night": "Interact with Hand While Sneaking At Night:",
   "tooltip.cozyhome.interact_with_dye": "Использование красителя:",
   "tooltip.cozyhome.interact_with_cushion": "Использование подушки:",
   "tooltip.cozyhome.interact_with_soup": "Interact with Soup:",
@@ -297,8 +298,9 @@
   "tooltip.cozyhome.adds_cushion": "Добавляет стилизованную подушку к блоку",
   "tooltip.cozyhome.tells_time": "Показывает время",
   "tooltip.cozyhome.on_interacted_with_dyeable_block": "При взаимодействии с окрашиваемым блоком:",
-  "tooltip.cozyhome.pulls_water_from": "Черпает воду из:",
+  "tooltip.cozyhome.pulls_water_from": "Черпает жидкость из:",
   "tooltip.cozyhome.lunar_tips": "Узнайте интересные факты о лунных циклах",
+  "tooltip.cozyhome.telescope_aim": "Look through and aim the telescope",
   "tooltip.cozyhome.can_tuck_into_certain_blocks": "Может быть встроен в определённые блоки",
   "tooltip.cozyhome.block.can_hold": "Может содержать: ",
   "tooltip.cozyhome.dyeable": "Â§7Окрашиваемый",
@@ -360,5 +362,8 @@
   "cozyhome.color.magenta": "Пурпурный",
   "cozyhome.color.pink": "Розовый",
   "cozyhome.custom_colored": "Пользовательский цвет",
-  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block"
+  "tooltip.cozyhome.combine_with_dye_then_interact": "Combine with dye, then use on a dyeable block",
+  "message.cozyhome.needs_liquid_source_nearby": "Нужна жидкость в 1-2 блоках позади/снизу; работает за стеной или под полом.",
+  "message.cozyhome.liquid_flow_on": "Поток жидкости: Вкл.",
+  "message.cozyhome.liquid_flow_off": "Поток жидкости: Выкл."
 }

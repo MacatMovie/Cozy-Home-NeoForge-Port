@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/lamp/undead_lamp",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/lamp/undead_lamp",
     "particle": "cozyhome:block/break/undead_furniture"

@@ -1,5 +1,6 @@
 {
   "parent": "cozyhome:block/table/template_table_corner",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "cozyhome:block/table/oak_table",
     "particle": "minecraft:block/oak_planks"
