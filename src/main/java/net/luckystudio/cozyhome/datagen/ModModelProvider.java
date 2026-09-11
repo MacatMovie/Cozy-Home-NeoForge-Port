@@ -400,6 +400,9 @@ public class ModModelProvider extends FabricModelProvider {
                 .with(When.create().set(ModProperties.CONTAINS, ContainsBlock.LAVA).set(ModProperties.HAS_UNDER, true),
                         BlockStateVariant.create().put(VariantSettings.MODEL, CozyHome.id("block/stream_lava_landing")))
         );
+        // FALLING_LIQUID is an internal technical block, but it still has a registered BlockItem.
+        // Give that item a valid model so resource loading does not look for block/falling_liquid.json.
+        blockStateModelGenerator.registerParentedItemModel(block, CozyHome.id("block/stream_water_falling"));
     }
 
     public final void registerBuiltinWithParticleAndParentedItemModel(BlockStateModelGenerator blockStateModelGenerator, Block block, Identifier particleSource, Identifier modelPath) {

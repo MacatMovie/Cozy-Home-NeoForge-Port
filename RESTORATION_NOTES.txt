@@ -1,0 +1,37 @@
+Cozy Home: Refurnished - NeoForge 1.21.1 v1.1.0 restoration port
+
+This source ports the completed Forge 1.20.1 v1.1.0 restoration work to the
+existing NeoForge 1.21.1 v1.0.5 codebase and bumps the version to v1.1.0.
+
+Restored content and systems:
+- Complete functional quartz furniture family:
+  Quartz Counter, Sink Counter, Storage Counter, Desk, Drawer, Wall Clock,
+  Grandfather Clock, Sofa, Couch, Chair, Bench, Wall Mirror, and Mirror Stand.
+- Original-style quartz visuals, connection states, storage/sink functionality,
+  seating, dyeable upholstery, clock animations, wall-mirror stacking, and the
+  finalized quartz chair geometry/texture setup.
+- Full connecting bench family for all vanilla wood types plus quartz.
+- Full original mirror-stand family with original-style 2D inventory icons.
+- Restored Stump Chair with seating behavior.
+- Restored dyeable Tent with crafting recoloring, paintbrush recoloring, and
+  empty-hand opening/closing.
+- Restored modular Oak Fireplace with horizontal/vertical connections, corrected
+  edge orientation, non-full shapes, and compatible recipe ingredients.
+
+Clock and sink corrections included:
+- Wrap-aware clock-hand interpolation for wall and grandfather clocks, preventing
+  the brief hand flicker when crossing the 0/360-degree boundary.
+- Finalized quartz wall-clock and grandfather-clock hand/dial positioning.
+- Quartz grandfather-clock pendulum animation and single-drop multiblock behavior.
+- Quartz sink-counter knob-state visuals and corrected liquid particle origin.
+
+Integration included:
+- Block/item and block-entity registration
+- Creative-tab entries
+- Blockstates, models, textures, item models, and animations
+- Recipes and recipe-book advancements
+- Loot tables, including dyed-color component preservation
+- Language entries and mining/dyeable tags
+- Client renderers, model layers, and block/item color handlers
+
+The project was intentionally not compiled as part of this port.

@@ -59,8 +59,8 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 21
 }
 
-// Keep release jars named like: CozyHome-NeoForge-1.21.1-v1.1.22.jar
-// rather than Gradle's default CozyHome-NeoForge-1.21.1-v1.1.22-1.1.22.jar.
+// Keep release jars named like: CozyHome-NeoForge-1.21.1-v1.1.1.jar
+// rather than Gradle's default CozyHome-NeoForge-1.21.1-v1.1.1-1.1.1.jar.
 tasks.withType(org.gradle.api.tasks.bundling.AbstractArchiveTask).configureEach {
 	archiveVersion.set("")
 }

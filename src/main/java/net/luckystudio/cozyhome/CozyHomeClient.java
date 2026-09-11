@@ -14,6 +14,7 @@ import net.luckystudio.cozyhome.util.ModColorHandler;
 import net.minecraft.component.type.DyedColorComponent;
 import net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock.GrandfatherClockBlockEntityRenderer;
 import net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock.GrandfatherClockModel;
+import net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock.QuartzGrandfatherClockDialModel;
 import net.luckystudio.cozyhome.block.custom.clocks.wall_clock.WallClockBlockEntityRenderer;
 import net.luckystudio.cozyhome.block.custom.clocks.wall_clock.WallClockModel;
 import net.luckystudio.cozyhome.block.custom.counters.StorageCounterScreen;
@@ -82,6 +83,7 @@ public class CozyHomeClient {
         event.registerLayerDefinition(ModEntityModelLayers.CHAIR, ChairModel::getTexturedModelData);
         event.registerLayerDefinition(ModEntityModelLayers.CUSHION, CushionModel::getTexturedModelData);
         event.registerLayerDefinition(ModEntityModelLayers.GRANDFATHER_CLOCK, GrandfatherClockModel::getTexturedModelData);
+        event.registerLayerDefinition(ModEntityModelLayers.QUARTZ_GRANDFATHER_CLOCK_DIAL, QuartzGrandfatherClockDialModel::getTexturedModelData);
         event.registerLayerDefinition(ModEntityModelLayers.WALL_CLOCK, WallClockModel::getTexturedModelData);
     }
 
@@ -105,6 +107,7 @@ public class CozyHomeClient {
                 ModBlocks.BAMBOO_SINK_COUNTER,
                 ModBlocks.CRIMSON_SINK_COUNTER,
                 ModBlocks.WARPED_SINK_COUNTER,
+                ModBlocks.QUARTZ_SINK_COUNTER,
                 ModBlocks.STONE_BRICK_SINK,
                 ModBlocks.MOSSY_STONE_BRICK_SINK,
                 ModBlocks.GRANITE_SINK,
@@ -200,6 +203,7 @@ public class CozyHomeClient {
                 ModBlocks.BAMBOO_COUCH,
                 ModBlocks.CRIMSON_COUCH,
                 ModBlocks.WARPED_COUCH,
+                ModBlocks.QUARTZ_COUCH,
                 ModBlocks.OAK_LAMP,
                 ModBlocks.SPRUCE_LAMP,
                 ModBlocks.BIRCH_LAMP,
@@ -215,6 +219,11 @@ public class CozyHomeClient {
                 ModBlocks.GLASS_LAMP,
                 ModBlocks.UNDEAD_LAMP,
                 ModBlocks.OMINOUS_LAMP);
+
+        event.register((state, view, pos, tintIndex) -> {
+                    if (tintIndex != 0 || view == null || pos == null) return -1;
+                    return ModColorHandler.getBlockColor(view.getBlockEntity(pos), -393218);
+                }, ModBlocks.TENT);
     }
 
     private static void registerItemColors(RegisterColorHandlersEvent.Item event) {
@@ -234,6 +243,7 @@ public class CozyHomeClient {
                 ModBlocks.BAMBOO_COUCH.asItem(),
                 ModBlocks.CRIMSON_COUCH.asItem(),
                 ModBlocks.WARPED_COUCH.asItem(),
+                ModBlocks.QUARTZ_COUCH.asItem(),
                 ModBlocks.OAK_LAMP.asItem(),
                 ModBlocks.SPRUCE_LAMP.asItem(),
                 ModBlocks.BIRCH_LAMP.asItem(),
@@ -249,6 +259,9 @@ public class CozyHomeClient {
                 ModBlocks.GLASS_LAMP.asItem(),
                 ModBlocks.UNDEAD_LAMP.asItem(),
                 ModBlocks.OMINOUS_LAMP.asItem());
+
+        event.register((stack, tintIndex) -> tintIndex == 0 ? DyedColorComponent.getColor(stack, -393218) : -1,
+                ModBlocks.TENT.asItem());
     }
 
     private static void registerClientExtensions(RegisterClientExtensionsEvent event) {
@@ -264,6 +277,7 @@ public class CozyHomeClient {
                 ModBlocks.BAMBOO_CHAIR.asItem(),
                 ModBlocks.CRIMSON_CHAIR.asItem(),
                 ModBlocks.WARPED_CHAIR.asItem(),
+                ModBlocks.QUARTZ_CHAIR.asItem(),
                 ModBlocks.IRON_CHAIR.asItem(),
                 ModBlocks.GLASS_CHAIR.asItem(),
                 ModBlocks.UNDEAD_CHAIR.asItem(),
@@ -280,7 +294,8 @@ public class CozyHomeClient {
                 ModBlocks.CHERRY_SOFA.asItem(),
                 ModBlocks.BAMBOO_SOFA.asItem(),
                 ModBlocks.CRIMSON_SOFA.asItem(),
-                ModBlocks.WARPED_SOFA.asItem());
+                ModBlocks.WARPED_SOFA.asItem(),
+                ModBlocks.QUARTZ_SOFA.asItem());
 
         event.registerItem(new ItemRendererExtension(WallClockItemRenderer::new),
                 ModBlocks.OAK_WALL_CLOCK.asItem(),

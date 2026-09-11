@@ -38,6 +38,7 @@ public class ChairBlockEntityRenderer implements BlockEntityRenderer<ChairBlockE
         map.put(ChairBlock.Type.BAMBOO, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/bamboo_chair.png"));
         map.put(ChairBlock.Type.CRIMSON, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/crimson_chair.png"));
         map.put(ChairBlock.Type.WARPED, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/warped_chair.png"));
+        map.put(ChairBlock.Type.QUARTZ, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/princess_chair.png"));
         map.put(ChairBlock.Type.PRINCESS, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/princess_chair.png"));
         map.put(ChairBlock.Type.IRON, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/iron_chair.png"));
         map.put(ChairBlock.Type.GLASS, Identifier.of(CozyHome.MOD_ID,"textures/block/chair/glass_chair.png"));

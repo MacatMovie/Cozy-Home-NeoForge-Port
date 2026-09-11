@@ -18,6 +18,11 @@ import net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock.Grandfathe
 import net.luckystudio.cozyhome.block.custom.clocks.wall_clock.WallClockBlock;
 import net.luckystudio.cozyhome.block.custom.telescope.TelescopeBlock;
 import net.luckystudio.cozyhome.block.custom.FallingLiquidBlock;
+import net.luckystudio.cozyhome.block.custom.FireplaceBlock;
+import net.luckystudio.cozyhome.block.custom.restored.BenchBlock;
+import net.luckystudio.cozyhome.block.custom.restored.SimpleHorizontalBlock;
+import net.luckystudio.cozyhome.block.custom.restored.SimpleSeatBlock;
+import net.luckystudio.cozyhome.block.custom.restored.TentBlock;
 import net.luckystudio.cozyhome.block.custom.fountains.FountainBlock;
 import net.luckystudio.cozyhome.block.custom.fountains.FountainSpoutBlock;
 import net.luckystudio.cozyhome.block.custom.lamps.*;
@@ -193,6 +198,7 @@ public class ModBlocks {
     public static final Block BAMBOO_COUNTER = registerBlock("bamboo_counter", createCounterBlock(Blocks.BAMBOO_PLANKS, false, true));
     public static final Block CRIMSON_COUNTER = registerBlock("crimson_counter", createCounterBlock(Blocks.CRIMSON_PLANKS, false, false));
     public static final Block WARPED_COUNTER = registerBlock("warped_counter", createCounterBlock(Blocks.WARPED_PLANKS, false, false));
+    public static final Block QUARTZ_COUNTER = registerBlock("quartz_counter", createCounterBlock(Blocks.QUARTZ_BLOCK, true, false));
 
     // Storage Counters
     public static final Block OAK_STORAGE_COUNTER = registerBlock("oak_storage_counter", createStorageCounterBlock(Blocks.OAK_PLANKS, false, true));
@@ -206,6 +212,7 @@ public class ModBlocks {
     public static final Block BAMBOO_STORAGE_COUNTER = registerBlock("bamboo_storage_counter", createStorageCounterBlock(Blocks.BAMBOO_PLANKS, false, true));
     public static final Block CRIMSON_STORAGE_COUNTER = registerBlock("crimson_storage_counter", createStorageCounterBlock(Blocks.CRIMSON_PLANKS, false, false));
     public static final Block WARPED_STORAGE_COUNTER = registerBlock("warped_storage_counter", createStorageCounterBlock(Blocks.WARPED_PLANKS, false, false));
+    public static final Block QUARTZ_STORAGE_COUNTER = registerBlock("quartz_storage_counter", createStorageCounterBlock(Blocks.QUARTZ_BLOCK, true, false));
 
     // Sink Counters
     public static final Block OAK_SINK_COUNTER = registerBlock("oak_sink_counter", createSinkCounterBlock(Blocks.OAK_PLANKS));
@@ -219,6 +226,7 @@ public class ModBlocks {
     public static final Block BAMBOO_SINK_COUNTER = registerBlock("bamboo_sink_counter", createSinkCounterBlock(Blocks.BAMBOO_PLANKS));
     public static final Block CRIMSON_SINK_COUNTER = registerBlock("crimson_sink_counter", createSinkCounterBlock(Blocks.CRIMSON_PLANKS));
     public static final Block WARPED_SINK_COUNTER = registerBlock("warped_sink_counter", createSinkCounterBlock(Blocks.WARPED_PLANKS));
+    public static final Block QUARTZ_SINK_COUNTER = registerBlock("quartz_sink_counter", createSinkCounterBlock(Blocks.QUARTZ_BLOCK));
 
     // Tables
     public static final Block OAK_TABLE = registerBlock("oak_table", createTable(Blocks.OAK_PLANKS));
@@ -266,6 +274,23 @@ public class ModBlocks {
     public static final Block GLASS_CHAIR = registerBlock("glass_chair", createChair(ChairBlock.Type.GLASS,  5, 6, BlockSoundGroup.GLASS, true, false));
     public static final Block UNDEAD_CHAIR = registerBlock("undead_chair", createChair(ChairBlock.Type.UNDEAD,  5, 6, BlockSoundGroup.VAULT, true, false));
     public static final Block OMINOUS_CHAIR = registerBlock("ominous_chair", createChair(ChairBlock.Type.OMINOUS, 5, 6, BlockSoundGroup.TRIAL_SPAWNER, true, false));
+    public static final Block QUARTZ_CHAIR = registerBlock("quartz_chair", createChair(ChairBlock.Type.QUARTZ, 0.8f, 4, BlockSoundGroup.STONE, true, false));
+
+    // Restored connecting benches from the original Cozy Home
+    public static final Block OAK_BENCH = registerBlock("oak_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.OAK_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block SPRUCE_BENCH = registerBlock("spruce_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.SPRUCE_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block BIRCH_BENCH = registerBlock("birch_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.BIRCH_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block JUNGLE_BENCH = registerBlock("jungle_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.JUNGLE_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block ACACIA_BENCH = registerBlock("acacia_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.ACACIA_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block DARK_OAK_BENCH = registerBlock("dark_oak_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.DARK_OAK_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block MANGROVE_BENCH = registerBlock("mangrove_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.MANGROVE_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block CHERRY_BENCH = registerBlock("cherry_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.CHERRY_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block BAMBOO_BENCH = registerBlock("bamboo_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.BAMBOO_PLANKS).burnable().nonOpaque().dynamicBounds()));
+    public static final Block CRIMSON_BENCH = registerBlock("crimson_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.CRIMSON_PLANKS).nonOpaque().dynamicBounds()));
+    public static final Block WARPED_BENCH = registerBlock("warped_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.WARPED_PLANKS).nonOpaque().dynamicBounds()));
+    public static final Block QUARTZ_BENCH = registerBlock("quartz_bench", new BenchBlock(AbstractBlock.Settings.copy(Blocks.QUARTZ_BLOCK).requiresTool().nonOpaque().dynamicBounds()));
+
+    public static final Block STUMP_CHAIR = registerBlock("stump_chair", new SimpleSeatBlock(0.5f, AbstractBlock.Settings.copy(Blocks.OAK_PLANKS).burnable().nonOpaque().dynamicBounds()));
 
     // WALL CLOCKS
     public static final Block OAK_WALL_CLOCK = registerBlock("oak_wall_clock", createWallClock(WallClockBlock.Type.OAK, Blocks.OAK_PLANKS));
@@ -285,6 +310,7 @@ public class ModBlocks {
             AbstractBlock.Settings.create().breakInstantly().sounds(BlockSoundGroup.VAULT).hardness(5).resistance(6).requiresTool()));
     public static final Block OMINOUS_WALL_CLOCK = registerBlock("ominous_wall_clock", new WallClockBlock(WallClockBlock.Type.OMINOUS,
             AbstractBlock.Settings.create().sounds(BlockSoundGroup.TRIAL_SPAWNER).hardness(5).resistance(6).requiresTool()));
+    public static final Block QUARTZ_WALL_CLOCK = registerBlock("quartz_wall_clock", createWallClock(WallClockBlock.Type.QUARTZ, Blocks.QUARTZ_BLOCK));
 
     // GRANDFATHER CLOCKS
     public static final Block OAK_GRANDFATHER_CLOCK = registerBlock("oak_grandfather_clock", createGrandfatherClock(GrandfatherClockBlock.Type.OAK, BlockSoundGroup.WOOD));
@@ -302,6 +328,7 @@ public class ModBlocks {
     public static final Block GLASS_GRANDFATHER_CLOCK = registerBlock("glass_grandfather_clock", createGrandfatherClock(GrandfatherClockBlock.Type.GLASS, BlockSoundGroup.GLASS));
     public static final Block UNDEAD_GRANDFATHER_CLOCK = registerBlock("undead_grandfather_clock", createGrandfatherClock(GrandfatherClockBlock.Type.UNDEAD, BlockSoundGroup.VAULT));
     public static final Block OMINOUS_GRANDFATHER_CLOCK = registerBlock("ominous_grandfather_clock", createGrandfatherClock(GrandfatherClockBlock.Type.OMINOUS, BlockSoundGroup.TRIAL_SPAWNER));
+    public static final Block QUARTZ_GRANDFATHER_CLOCK = registerBlock("quartz_grandfather_clock", createGrandfatherClock(GrandfatherClockBlock.Type.QUARTZ, BlockSoundGroup.STONE));
 
     // LAMPS
     public static final Block OAK_LAMP = registerDyedBlock("oak_lamp", createGenericLamp());
@@ -332,6 +359,7 @@ public class ModBlocks {
     public static final Block BAMBOO_SOFA = registerDyedBlock("bamboo_sofa", createSofa(SofaBlock.Type.BAMBOO, Blocks.BAMBOO_PLANKS));
     public static final Block CRIMSON_SOFA = registerDyedBlock("crimson_sofa", createSofa(SofaBlock.Type.CRIMSON, Blocks.CRIMSON_PLANKS));
     public static final Block WARPED_SOFA = registerDyedBlock("warped_sofa", createSofa(SofaBlock.Type.WARPED, Blocks.WARPED_PLANKS));
+    public static final Block QUARTZ_SOFA = registerDyedBlock("quartz_sofa", createSofa(SofaBlock.Type.QUARTZ, Blocks.QUARTZ_BLOCK));
 
     // COUCHES
     public static final Block OAK_COUCH = registerDyedBlock("oak_couch", createCouch(Blocks.OAK_PLANKS));
@@ -345,6 +373,7 @@ public class ModBlocks {
     public static final Block BAMBOO_COUCH = registerDyedBlock("bamboo_couch", createCouch(Blocks.BAMBOO_PLANKS));
     public static final Block CRIMSON_COUCH = registerDyedBlock("crimson_couch", createCouch(Blocks.CRIMSON_PLANKS));
     public static final Block WARPED_COUCH = registerDyedBlock("warped_couch", createCouch(Blocks.WARPED_PLANKS));
+    public static final Block QUARTZ_COUCH = registerDyedBlock("quartz_couch", createCouch(Blocks.QUARTZ_BLOCK));
 
     // DESKS
     public static final Block OAK_DESK = registerBlock("oak_desk", createDesk(Blocks.OAK_PLANKS));
@@ -358,6 +387,7 @@ public class ModBlocks {
     public static final Block BAMBOO_DESK = registerBlock("bamboo_desk", createDesk(Blocks.BAMBOO_PLANKS));
     public static final Block CRIMSON_DESK = registerBlock("crimson_desk", createDesk(Blocks.CRIMSON_PLANKS));
     public static final Block WARPED_DESK = registerBlock("warped_desk", createDesk(Blocks.WARPED_PLANKS));
+    public static final Block QUARTZ_DESK = registerBlock("quartz_desk", createDesk(Blocks.QUARTZ_BLOCK));
 
     // DRAWERS
     public static final Block OAK_DRAWER = registerBlock("oak_drawer", createDrawer(Blocks.OAK_PLANKS));
@@ -371,6 +401,7 @@ public class ModBlocks {
     public static final Block BAMBOO_DRAWER = registerBlock("bamboo_drawer", createDrawer(Blocks.BAMBOO_PLANKS));
     public static final Block CRIMSON_DRAWER = registerBlock("crimson_drawer", createDrawer(Blocks.CRIMSON_PLANKS));
     public static final Block WARPED_DRAWER = registerBlock("warped_drawer", createDrawer(Blocks.WARPED_PLANKS));
+    public static final Block QUARTZ_DRAWER = registerBlock("quartz_drawer", createDrawer(Blocks.QUARTZ_BLOCK));
 
     // WALL MIRRORS
     public static final Block OAK_WALL_MIRROR = registerBlock("oak_wall_mirror", new WallMirrorBlock(AbstractBlock.Settings.copy(Blocks.GLASS)));
@@ -384,6 +415,24 @@ public class ModBlocks {
     public static final Block BAMBOO_WALL_MIRROR = registerBlock("bamboo_wall_mirror", new WallMirrorBlock(AbstractBlock.Settings.copy(Blocks.GLASS)));
     public static final Block CRIMSON_WALL_MIRROR = registerBlock("crimson_wall_mirror", new WallMirrorBlock(AbstractBlock.Settings.copy(Blocks.GLASS)));
     public static final Block WARPED_WALL_MIRROR = registerBlock("warped_wall_mirror", new WallMirrorBlock(AbstractBlock.Settings.copy(Blocks.GLASS)));
+    public static final Block QUARTZ_WALL_MIRROR = registerBlock("quartz_wall_mirror", new WallMirrorBlock(AbstractBlock.Settings.copy(Blocks.GLASS)));
+
+    // Restored mirror stands
+    public static final Block OAK_MIRROR_STAND = registerBlock("oak_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block SPRUCE_MIRROR_STAND = registerBlock("spruce_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block BIRCH_MIRROR_STAND = registerBlock("birch_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block JUNGLE_MIRROR_STAND = registerBlock("jungle_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block ACACIA_MIRROR_STAND = registerBlock("acacia_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block DARK_OAK_MIRROR_STAND = registerBlock("dark_oak_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block MANGROVE_MIRROR_STAND = registerBlock("mangrove_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block CHERRY_MIRROR_STAND = registerBlock("cherry_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block BAMBOO_MIRROR_STAND = registerBlock("bamboo_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block CRIMSON_MIRROR_STAND = registerBlock("crimson_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block WARPED_MIRROR_STAND = registerBlock("warped_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+    public static final Block QUARTZ_MIRROR_STAND = registerBlock("quartz_mirror_stand", new SimpleHorizontalBlock(AbstractBlock.Settings.copy(Blocks.GLASS).nonOpaque().dynamicBounds()));
+
+    // Restored dyeable tent
+    public static final Block TENT = registerDyedBlock("tent", new TentBlock(AbstractBlock.Settings.copy(Blocks.WHITE_WOOL).nonOpaque().dynamicBounds()));
 
     // SINKS
     public static final Block STONE_BRICK_SINK = registerBlock("stone_brick_sink", createSink(Blocks.STONE_BRICKS));
@@ -507,6 +556,14 @@ public class ModBlocks {
     public static final Block PURPUR_CHIMNEY = registerBlock("purpur_chimney", createChimney(1.5f,6, BlockSoundGroup.STONE));
     public static final Block IRON_CHIMNEY = registerBlock("iron_chimney", createChimney(1.5f,6, BlockSoundGroup.METAL));
     public static final Block GOLD_CHIMNEY = registerBlock("gold_chimney", createChimney(1.5f,6, BlockSoundGroup.METAL));
+
+    public static final Block OAK_FIREPLACE = registerBlock("oak_fireplace", new FireplaceBlock(
+            AbstractBlock.Settings.copy(Blocks.BRICKS)
+                    .sounds(BlockSoundGroup.WOOD)
+                    .hardness(2.0f)
+                    .resistance(6.0f)
+                    .nonOpaque()
+                    .dynamicBounds()));
 
     public static final Block TELESCOPE = registerBlock("telescope", new TelescopeBlock(AbstractBlock.Settings.create()
             .breakInstantly()

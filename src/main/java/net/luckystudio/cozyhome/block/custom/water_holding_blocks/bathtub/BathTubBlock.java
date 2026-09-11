@@ -287,8 +287,13 @@ public class BathTubBlock extends BlockWithEntity implements Waterloggable, Seat
         seat.setYaw(getSeatRotation(state, world, pos));
         seat.setAngles(getSeatRotation(state, world, pos), 0);
 
-        world.spawnEntity(seat);
-        player.startRiding(seat);
+        if (!world.spawnEntity(seat)) {
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!player.startRiding(seat)) {
+            seat.remove(Entity.RemovalReason.DISCARDED);
+            return ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         return ItemActionResult.SUCCESS;
     }
 

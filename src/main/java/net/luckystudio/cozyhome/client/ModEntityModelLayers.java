@@ -20,6 +20,7 @@ public class ModEntityModelLayers {
     public static final EntityModelLayer CUSHION = registerMain("cushion");
     public static final EntityModelLayer SOFA_CUSHION = registerMain("sofa_cushion");
     public static final EntityModelLayer GRANDFATHER_CLOCK = registerMain("grandfather_clock");
+    public static final EntityModelLayer QUARTZ_GRANDFATHER_CLOCK_DIAL = registerMain("quartz_grandfather_clock_dial");
     public static final EntityModelLayer WALL_CLOCK = registerMain("wall_clock");
     public static final EntityModelLayer BATHTUB_LIQUID = registerMain("bathtub_liquid");
 

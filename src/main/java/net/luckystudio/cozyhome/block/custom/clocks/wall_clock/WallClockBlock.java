@@ -83,6 +83,11 @@ public class WallClockBlock extends BlockWithEntity implements Waterloggable{
     }
 
     @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return this.type == Type.QUARTZ ? BlockRenderType.MODEL : BlockRenderType.INVISIBLE;
+    }
+
+    @Override
     public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
         return new WallClockBlockEntity(pos, state);
     }
@@ -178,6 +183,7 @@ public class WallClockBlock extends BlockWithEntity implements Waterloggable{
         BAMBOO("bamboo"),
         CRIMSON("crimson"),
         WARPED("warped"),
+        QUARTZ("quartz"),
         PRINCESS("princess"),
         IRON("iron"),
         GLASS("iron"),

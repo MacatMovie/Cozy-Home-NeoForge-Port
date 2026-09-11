@@ -33,6 +33,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_COUNTER);
                         entries.add(ModBlocks.CRIMSON_COUNTER);
                         entries.add(ModBlocks.WARPED_COUNTER);
+                        entries.add(ModBlocks.QUARTZ_COUNTER);
 
                         // Storage Counters
                         entries.add(ModBlocks.OAK_STORAGE_COUNTER);
@@ -46,6 +47,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_STORAGE_COUNTER);
                         entries.add(ModBlocks.CRIMSON_STORAGE_COUNTER);
                         entries.add(ModBlocks.WARPED_STORAGE_COUNTER);
+                        entries.add(ModBlocks.QUARTZ_STORAGE_COUNTER);
 
                         // Sink Counters
                         entries.add(ModBlocks.OAK_SINK_COUNTER);
@@ -59,6 +61,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_SINK_COUNTER);
                         entries.add(ModBlocks.CRIMSON_SINK_COUNTER);
                         entries.add(ModBlocks.WARPED_SINK_COUNTER);
+                        entries.add(ModBlocks.QUARTZ_SINK_COUNTER);
 
                         // Tables
                         entries.add(ModBlocks.OAK_TABLE);
@@ -93,6 +96,22 @@ public class ModItemGroups {
                         entries.add(ModBlocks.GLASS_CHAIR);
                         entries.add(ModBlocks.UNDEAD_CHAIR);
                         entries.add(ModBlocks.OMINOUS_CHAIR);
+                        entries.add(ModBlocks.QUARTZ_CHAIR);
+
+                        // Benches
+                        entries.add(ModBlocks.OAK_BENCH);
+                        entries.add(ModBlocks.SPRUCE_BENCH);
+                        entries.add(ModBlocks.BIRCH_BENCH);
+                        entries.add(ModBlocks.JUNGLE_BENCH);
+                        entries.add(ModBlocks.ACACIA_BENCH);
+                        entries.add(ModBlocks.DARK_OAK_BENCH);
+                        entries.add(ModBlocks.MANGROVE_BENCH);
+                        entries.add(ModBlocks.CHERRY_BENCH);
+                        entries.add(ModBlocks.BAMBOO_BENCH);
+                        entries.add(ModBlocks.CRIMSON_BENCH);
+                        entries.add(ModBlocks.WARPED_BENCH);
+                        entries.add(ModBlocks.QUARTZ_BENCH);
+                        entries.add(ModBlocks.STUMP_CHAIR);
 
                         // Wall Clocks
                         entries.add(ModBlocks.OAK_WALL_CLOCK);
@@ -110,6 +129,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.GLASS_WALL_CLOCK);
                         entries.add(ModBlocks.UNDEAD_WALL_CLOCK);
                         entries.add(ModBlocks.OMINOUS_WALL_CLOCK);
+                        entries.add(ModBlocks.QUARTZ_WALL_CLOCK);
 
                         // Grandfather Clocks
                         entries.add(ModBlocks.OAK_GRANDFATHER_CLOCK);
@@ -127,6 +147,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.GLASS_GRANDFATHER_CLOCK);
                         entries.add(ModBlocks.UNDEAD_GRANDFATHER_CLOCK);
                         entries.add(ModBlocks.OMINOUS_GRANDFATHER_CLOCK);
+                        entries.add(ModBlocks.QUARTZ_GRANDFATHER_CLOCK);
 
                         // Lamps
                         entries.add(ModBlocks.OAK_LAMP);
@@ -157,6 +178,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_SOFA);
                         entries.add(ModBlocks.CRIMSON_SOFA);
                         entries.add(ModBlocks.WARPED_SOFA);
+                        entries.add(ModBlocks.QUARTZ_SOFA);
 
                         // Couches
                         entries.add(ModBlocks.OAK_COUCH);
@@ -170,6 +192,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_COUCH);
                         entries.add(ModBlocks.CRIMSON_COUCH);
                         entries.add(ModBlocks.WARPED_COUCH);
+                        entries.add(ModBlocks.QUARTZ_COUCH);
 
                         // Desks
                         entries.add(ModBlocks.OAK_DESK);
@@ -183,6 +206,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_DESK);
                         entries.add(ModBlocks.CRIMSON_DESK);
                         entries.add(ModBlocks.WARPED_DESK);
+                        entries.add(ModBlocks.QUARTZ_DESK);
 
                         // Drawer
                         entries.add(ModBlocks.OAK_DRAWER);
@@ -196,6 +220,7 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_DRAWER);
                         entries.add(ModBlocks.CRIMSON_DRAWER);
                         entries.add(ModBlocks.WARPED_DRAWER);
+                        entries.add(ModBlocks.QUARTZ_DRAWER);
 
                         // Wall Mirrors
                         entries.add(ModBlocks.OAK_WALL_MIRROR);
@@ -209,6 +234,23 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BAMBOO_WALL_MIRROR);
                         entries.add(ModBlocks.CRIMSON_WALL_MIRROR);
                         entries.add(ModBlocks.WARPED_WALL_MIRROR);
+                        entries.add(ModBlocks.QUARTZ_WALL_MIRROR);
+
+                        // Mirror Stands
+                        entries.add(ModBlocks.OAK_MIRROR_STAND);
+                        entries.add(ModBlocks.SPRUCE_MIRROR_STAND);
+                        entries.add(ModBlocks.BIRCH_MIRROR_STAND);
+                        entries.add(ModBlocks.JUNGLE_MIRROR_STAND);
+                        entries.add(ModBlocks.ACACIA_MIRROR_STAND);
+                        entries.add(ModBlocks.DARK_OAK_MIRROR_STAND);
+                        entries.add(ModBlocks.MANGROVE_MIRROR_STAND);
+                        entries.add(ModBlocks.CHERRY_MIRROR_STAND);
+                        entries.add(ModBlocks.BAMBOO_MIRROR_STAND);
+                        entries.add(ModBlocks.CRIMSON_MIRROR_STAND);
+                        entries.add(ModBlocks.WARPED_MIRROR_STAND);
+                        entries.add(ModBlocks.QUARTZ_MIRROR_STAND);
+                        entries.add(ModBlocks.TENT);
+                        entries.add(ModBlocks.OAK_FIREPLACE);
 
                         // SINKS
                         entries.add(ModBlocks.STONE_BRICK_SINK);

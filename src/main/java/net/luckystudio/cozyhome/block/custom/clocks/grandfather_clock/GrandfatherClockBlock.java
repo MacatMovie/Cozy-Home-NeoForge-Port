@@ -99,6 +99,11 @@ public class GrandfatherClockBlock extends BlockWithEntity implements Waterlogga
     }
 
     @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return this.type == Type.QUARTZ ? BlockRenderType.MODEL : BlockRenderType.INVISIBLE;
+    }
+
+    @Override
     public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
         return new GrandfatherClockBlockEntity(pos, state);
     }
@@ -159,9 +164,15 @@ public class GrandfatherClockBlock extends BlockWithEntity implements Waterlogga
         World world = ctx.getWorld();
         FluidState fluidState = ctx.getWorld().getFluidState(ctx.getBlockPos());
         boolean water = fluidState.getFluid() == Fluids.WATER;
+        int rotation = RotationPropertyHelper.fromYaw(ctx.getPlayerYaw());
+        if (this.type == Type.QUARTZ) {
+            // The restored legacy body only has cardinal baked-model variants.
+            // Snap it to a quarter turn and face the visible dial toward the placer.
+            rotation = ((((rotation + 2) / 4 * 4) & 15) + 8) & 15;
+        }
         return blockPos.getY() < world.getTopY() - 2 && world.getBlockState(blockPos.up()).canReplace(ctx) && world.getBlockState(blockPos.up(2)).canReplace(ctx) ? super.getPlacementState(ctx)
                 .with(WATERLOGGED, water)
-                .with(ROTATION, RotationPropertyHelper.fromYaw(ctx.getPlayerYaw()))
+                .with(ROTATION, rotation)
                 .with(TRIPLE_TALL_BLOCK, TripleTallBlock.BOTTOM) : null;
     }
 
@@ -181,6 +192,20 @@ public class GrandfatherClockBlock extends BlockWithEntity implements Waterlogga
 
     @Override
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+        if (this.type == Type.QUARTZ) {
+            if (!world.isClient) {
+                BlockPos bottomPos = getBottomPos(pos, state.get(TRIPLE_TALL_BLOCK));
+                BlockState bottomState = world.getBlockState(bottomPos);
+                if (!player.isCreative()
+                        && bottomState.isOf(this)
+                        && bottomState.get(TRIPLE_TALL_BLOCK) == TripleTallBlock.BOTTOM) {
+                    dropStacks(bottomState, world, bottomPos, world.getBlockEntity(bottomPos), player, player.getMainHandStack());
+                }
+                removeQuartzClockSections(world, bottomPos, pos);
+            }
+            return super.onBreak(world, pos, state, player);
+        }
+
         if (!world.isClient) {
             if (player.isCreative()) {
                 onBreakInCreative(world, pos, state, player);
@@ -189,6 +214,28 @@ public class GrandfatherClockBlock extends BlockWithEntity implements Waterlogga
             }
         }
         return super.onBreak(world, pos, state, player);
+    }
+
+    private static BlockPos getBottomPos(BlockPos pos, TripleTallBlock part) {
+        return switch (part) {
+            case TOP -> pos.down(2);
+            case MIDDLE -> pos.down();
+            case BOTTOM -> pos;
+        };
+    }
+
+    private void removeQuartzClockSections(World world, BlockPos bottomPos, BlockPos brokenPos) {
+        int flags = Block.NOTIFY_LISTENERS | Block.FORCE_STATE | Block.SKIP_DROPS;
+        for (int offset = 0; offset < 3; offset++) {
+            BlockPos sectionPos = bottomPos.up(offset);
+            if (sectionPos.equals(brokenPos)) continue;
+            BlockState sectionState = world.getBlockState(sectionPos);
+            if (!sectionState.isOf(this)) continue;
+            BlockState replacement = sectionState.getFluidState().isOf(Fluids.WATER)
+                    ? Blocks.WATER.getDefaultState()
+                    : Blocks.AIR.getDefaultState();
+            world.setBlockState(sectionPos, replacement, flags);
+        }
     }
 
     /**
@@ -263,6 +310,7 @@ public class GrandfatherClockBlock extends BlockWithEntity implements Waterlogga
         BAMBOO("bamboo"),
         CRIMSON("crimson"),
         WARPED("warped"),
+        QUARTZ("quartz"),
         PRINCESS("princess"),
         IRON("iron"),
         GLASS("iron"),

@@ -56,6 +56,11 @@ public class GrandfatherClockModel extends Model {
 		pendulum.render(matrices, vertices, light, overlay);
 	}
 
+	public void renderHands(MatrixStack matrices, VertexConsumer vertices, int light, int overlay) {
+		minHand.render(matrices, vertices, light, overlay);
+		hourHand.render(matrices, vertices, light, overlay);
+	}
+
 	public void setAngles(float hourHandTurnAmount, float minuteHandTurnAmount, float pendulumSwingAmount) {
 		this.minHand.roll = minuteHandTurnAmount;
 		this.hourHand.roll = hourHandTurnAmount;

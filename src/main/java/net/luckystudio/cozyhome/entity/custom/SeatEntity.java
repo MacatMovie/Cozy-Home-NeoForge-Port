@@ -55,6 +55,14 @@ public class SeatEntity extends Entity {
     public void tick() {
         super.tick();
         World world = this.getWorld();
+
+        // The server owns the seat lifecycle. A client can briefly receive the seat entity
+        // before its passenger packet; removing the seat during that window causes mount desync
+        // and "Received passengers for unknown entity" warnings on dedicated servers.
+        if (world.isClient) {
+            return;
+        }
+
         Entity entity = this.getFirstPassenger();
         BlockState state = world.getBlockState(this.getBlockPos());
 
@@ -104,16 +112,26 @@ public class SeatEntity extends Entity {
  */
     @Override
     public Vec3d updatePassengerForDismount(LivingEntity passenger) {
-        this.remove(RemovalReason.DISCARDED);
-        return super.updatePassengerForDismount(passenger);
+        Vec3d dismountPos = super.updatePassengerForDismount(passenger);
+        if (!this.getWorld().isClient) {
+            this.remove(RemovalReason.DISCARDED);
+        }
+        return dismountPos;
     }
 
     @Override
     public void remove(RemovalReason reason) {
         World world = this.getWorld();
         BlockPos pos = this.getBlockPos();
-        if (world.getBlockState(pos).getBlock() instanceof SeatBlock && !(world.getBlockState(pos).getBlock() instanceof BathTubBlock)) {
-            BlockState state = world.getBlockState(pos);
+        BlockState state = world.getBlockState(pos);
+
+        // Only the logical server may change occupancy state. Clients learn both the seat
+        // removal and the block-state change through normal synchronization.
+        if (!world.isClient
+                && state.getBlock() instanceof SeatBlock
+                && !(state.getBlock() instanceof BathTubBlock)
+                && state.contains(Properties.TRIGGERED)
+                && state.get(Properties.TRIGGERED)) {
             world.setBlockState(pos, state.with(Properties.TRIGGERED, false));
         }
         super.remove(reason);

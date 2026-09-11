@@ -1,6 +1,7 @@
 package net.luckystudio.cozyhome.item.custom;
 
 import net.luckystudio.cozyhome.util.ModScreenTexts;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BrushableBlock;
@@ -10,6 +11,7 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.luckystudio.cozyhome.block.custom.lamps.LampBlockEntity;
+import net.luckystudio.cozyhome.block.custom.restored.TentBlockEntity;
 import net.luckystudio.cozyhome.block.custom.seatable.couches.CouchBlockEntity;
 import net.luckystudio.cozyhome.block.custom.seatable.sofas.SofaBlockEntity;
 import net.luckystudio.cozyhome.util.ModColorHandler;
@@ -65,7 +67,8 @@ public class PaintBrushItem extends BrushItem {
         }
 
         int brushColor = ColorHelper.Argb.fullAlpha(brushColorComponent.rgb());
-        int blockColor = ModColorHandler.getBlockColor(blockEntity, -17170434);
+        int defaultColor = blockEntity instanceof TentBlockEntity ? -393218 : -17170434;
+        int blockColor = ModColorHandler.getBlockColor(blockEntity, defaultColor);
 
         if (!world.isClient()) {
             PlayerEntity player = context.getPlayer();
@@ -80,8 +83,15 @@ public class PaintBrushItem extends BrushItem {
                     .add(DataComponentTypes.DYED_COLOR, new DyedColorComponent(brushColor, false))
                     .build();
             blockEntity.setComponents(components);
-            blockEntity.markDirty();
-            world.updateListeners(pos, state, state, 0);
+            if (blockEntity instanceof TentBlockEntity tentBlockEntity) {
+                // The tent uses a tinted baked block model rather than a dynamic
+                // block-entity renderer. Force both the component packet and a
+                // client chunk redraw so its new colour appears immediately.
+                tentBlockEntity.syncColorUpdate();
+            } else {
+                blockEntity.markDirty();
+                world.updateListeners(pos, state, state, Block.NOTIFY_ALL);
+            }
             world.playSound(player, pos, SoundEvents.ITEM_BRUSH_BRUSHING_GENERIC, SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
 
@@ -91,7 +101,8 @@ public class PaintBrushItem extends BrushItem {
     private static boolean isPaintable(BlockEntity blockEntity) {
         return blockEntity instanceof SofaBlockEntity
                 || blockEntity instanceof CouchBlockEntity
-                || blockEntity instanceof LampBlockEntity;
+                || blockEntity instanceof LampBlockEntity
+                || blockEntity instanceof TentBlockEntity;
     }
 
     @Override

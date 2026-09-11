@@ -191,8 +191,9 @@ public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, Wate
                     // Return a success result
                     return ItemActionResult.SUCCESS;
                 }
-            } else if (player.isSneaking()) {
-                // Call tuckable logic or fallback to super
+            } else if (player.isSneaking() || state.get(TUCKED)) {
+                // Sneaking toggles tucking, and interacting with an already tucked chair always untucks it
+                // instead of passing the interaction through to the seat logic.
                 TuckableBlock.toggleTuck(state, world, pos, player);
                 return ItemActionResult.SUCCESS;
             } else {
@@ -226,6 +227,7 @@ public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, Wate
         BAMBOO("bamboo"),
         CRIMSON("crimson"),
         WARPED("warped"),
+        QUARTZ("quartz"),
         PRINCESS("princess"),
         IRON("iron"),
         GLASS("iron"),

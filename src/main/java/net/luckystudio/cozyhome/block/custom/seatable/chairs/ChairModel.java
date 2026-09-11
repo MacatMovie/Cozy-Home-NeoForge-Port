@@ -63,7 +63,8 @@ public class ChairModel extends Model {
 
     @Override
     public void render(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, int color) {
-        chair.render(matrices, vertices, light, overlay);
-        bb_main.render(matrices, vertices, light, overlay);
+        chair.render(matrices, vertices, light, overlay, color);
+        bb_main.render(matrices, vertices, light, overlay, color);
     }
+
 }

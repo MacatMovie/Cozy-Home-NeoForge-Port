@@ -21,7 +21,7 @@ public class WallClockModel extends Model {
 	public static TexturedModelData getTexturedModelData() {
 		ModelData modelData = new ModelData();
 		ModelPartData modelPartData = modelData.getRoot();
-		ModelPartData hour_hand = modelPartData.addChild("hour_hand", ModelPartBuilder.create().uv(28, 3).cuboid(-0.5F, -2.5F, 0.0F, 1.0F, 3.0F, 0.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 16.0F, 7.16F));
+		ModelPartData hour_hand = modelPartData.addChild("hour_hand", ModelPartBuilder.create().uv(28, 3).cuboid(-0.5F, -2.5F, -0.08F, 1.0F, 3.0F, 0.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 16.0F, 7.02F));
 
 		ModelPartData minute_hand = modelPartData.addChild("minute_hand", ModelPartBuilder.create().uv(26, 2).cuboid(-0.5F, -3.5F, -0.17F, 1.0F, 4.0F, 0.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 16.0F, 7.0F));
 
@@ -46,6 +46,11 @@ public class WallClockModel extends Model {
 		hour_hand.render(matrices, vertices, light, overlay);
 		minute_hand.render(matrices, vertices, light, overlay);
 		bb_main.render(matrices, vertices, light, overlay);
+	}
+
+	public void renderHands(MatrixStack matrices, VertexConsumer vertices, int light, int overlay) {
+		hour_hand.render(matrices, vertices, light, overlay);
+		minute_hand.render(matrices, vertices, light, overlay);
 	}
 
 	public void setAngles(float hourHandTurnAmount, float minuteHandTurnAmount) {

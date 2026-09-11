@@ -20,6 +20,7 @@ import net.luckystudio.cozyhome.block.custom.drawers.DrawerBlockEntity;
 import net.luckystudio.cozyhome.block.custom.lamps.LampBlockEntity;
 import net.luckystudio.cozyhome.block.custom.seatable.sofas.SofaBlockEntity;
 import net.luckystudio.cozyhome.block.custom.telescope.TelescopeBlockEntity;
+import net.luckystudio.cozyhome.block.custom.restored.TentBlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
 
 public class ModBlockEntityTypes {
@@ -37,7 +38,8 @@ public class ModBlockEntityTypes {
                 ModBlocks.CHERRY_STORAGE_COUNTER,
                 ModBlocks.BAMBOO_STORAGE_COUNTER,
                 ModBlocks.CRIMSON_STORAGE_COUNTER,
-                ModBlocks.WARPED_STORAGE_COUNTER
+                ModBlocks.WARPED_STORAGE_COUNTER,
+                ModBlocks.QUARTZ_STORAGE_COUNTER
         ).build(null));
 
     public static final BlockEntityType<DrawerBlockEntity> DRAWER_BLOCK_ENTITY = register("drawer_block_entity", BlockEntityType.Builder.create(DrawerBlockEntity::new,
@@ -51,7 +53,8 @@ public class ModBlockEntityTypes {
                     ModBlocks.CHERRY_DRAWER,
                     ModBlocks.BAMBOO_DRAWER,
                     ModBlocks.CRIMSON_DRAWER,
-                    ModBlocks.WARPED_DRAWER
+                    ModBlocks.WARPED_DRAWER,
+                    ModBlocks.QUARTZ_DRAWER
             ).build(null));
 
     public static final BlockEntityType<ChairBlockEntity> CHAIR_BLOCK_ENTITY = register("chair_block_entity", BlockEntityType.Builder.create(ChairBlockEntity::new,
@@ -66,6 +69,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_CHAIR,
                     ModBlocks.CRIMSON_CHAIR,
                     ModBlocks.WARPED_CHAIR,
+                    ModBlocks.QUARTZ_CHAIR,
                     ModBlocks.IRON_CHAIR,
                     ModBlocks.GLASS_CHAIR,
                     ModBlocks.UNDEAD_CHAIR,
@@ -101,7 +105,8 @@ public class ModBlockEntityTypes {
                     ModBlocks.CHERRY_SOFA,
                     ModBlocks.BAMBOO_SOFA,
                     ModBlocks.CRIMSON_SOFA,
-                    ModBlocks.WARPED_SOFA
+                    ModBlocks.WARPED_SOFA,
+                    ModBlocks.QUARTZ_SOFA
             ).build(null));
 
     public static final BlockEntityType<CouchBlockEntity> COUCH_BLOCK_ENTITY = register("couch_block_entity", BlockEntityType.Builder.create(CouchBlockEntity::new,
@@ -115,7 +120,8 @@ public class ModBlockEntityTypes {
                     ModBlocks.CHERRY_COUCH,
                     ModBlocks.BAMBOO_COUCH,
                     ModBlocks.CRIMSON_COUCH,
-                    ModBlocks.WARPED_COUCH
+                    ModBlocks.WARPED_COUCH,
+                    ModBlocks.QUARTZ_COUCH
             ).build(null));
 
     public static final BlockEntityType<WallClockBlockEntity> WALL_CLOCK_BLOCK_ENTITY = register("clock_block_entity", BlockEntityType.Builder.create(WallClockBlockEntity::new,
@@ -130,6 +136,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_WALL_CLOCK,
                     ModBlocks.CRIMSON_WALL_CLOCK,
                     ModBlocks.WARPED_WALL_CLOCK,
+                    ModBlocks.QUARTZ_WALL_CLOCK,
                     ModBlocks.IRON_WALL_CLOCK,
                     ModBlocks.GLASS_WALL_CLOCK,
                     ModBlocks.UNDEAD_WALL_CLOCK,
@@ -148,6 +155,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_GRANDFATHER_CLOCK,
                     ModBlocks.CRIMSON_GRANDFATHER_CLOCK,
                     ModBlocks.WARPED_GRANDFATHER_CLOCK,
+                    ModBlocks.QUARTZ_GRANDFATHER_CLOCK,
                     ModBlocks.IRON_GRANDFATHER_CLOCK,
                     ModBlocks.GLASS_GRANDFATHER_CLOCK,
                     ModBlocks.UNDEAD_GRANDFATHER_CLOCK,
@@ -232,8 +240,11 @@ public class ModBlockEntityTypes {
                     ModBlocks.CHERRY_SINK_COUNTER,
                     ModBlocks.BAMBOO_SINK_COUNTER,
                     ModBlocks.CRIMSON_SINK_COUNTER,
-                    ModBlocks.WARPED_SINK_COUNTER
+                    ModBlocks.WARPED_SINK_COUNTER,
+                    ModBlocks.QUARTZ_SINK_COUNTER
             ).build(null));
+
+    public static final BlockEntityType<TentBlockEntity> TENT_BLOCK_ENTITY = register("tent_block_entity", BlockEntityType.Builder.create(TentBlockEntity::new, ModBlocks.TENT).build(null));
 
     public static final BlockEntityType<TelescopeBlockEntity> TELESCOPE_BLOCK_ENTITY = register("telescope_block_entity", BlockEntityType.Builder.create(TelescopeBlockEntity::new, ModBlocks.TELESCOPE).build(null));
 

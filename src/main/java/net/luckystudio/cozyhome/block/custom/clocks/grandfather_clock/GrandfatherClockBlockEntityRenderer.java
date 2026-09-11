@@ -17,12 +17,15 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
+import net.minecraft.util.math.RotationPropertyHelper;
 
 import java.util.Map;
 
 public class GrandfatherClockBlockEntityRenderer implements BlockEntityRenderer<GrandfatherClockBlockEntity> {
-    private final GrandfatherClockModel grandfather_clock;
-    private static final Map<GrandfatherClockBlock.GrandfatherClockType, Identifier> grandfather_clock_TEXTURES = Util.make(Maps.newHashMap(), map -> {
+    private static final Identifier QUARTZ_DIAL_TEXTURE = Identifier.of(CozyHome.MOD_ID, "textures/block/grandfather_clock/quartz_grandfather_clock_dial.png");
+    private final GrandfatherClockModel grandfatherClock;
+    private final QuartzGrandfatherClockDialModel quartzDial;
+    private static final Map<GrandfatherClockBlock.GrandfatherClockType, Identifier> TEXTURES = Util.make(Maps.newHashMap(), map -> {
         map.put(GrandfatherClockBlock.Type.OAK, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/oak_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.SPRUCE, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/spruce_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.BIRCH, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/birch_grandfather_clock.png"));
@@ -34,6 +37,7 @@ public class GrandfatherClockBlockEntityRenderer implements BlockEntityRenderer<
         map.put(GrandfatherClockBlock.Type.BAMBOO, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/bamboo_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.CRIMSON, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/crimson_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.WARPED, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/warped_grandfather_clock.png"));
+        map.put(GrandfatherClockBlock.Type.QUARTZ, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/quartz_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.PRINCESS, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/princess_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.IRON, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/iron_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.GLASS, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/glass_grandfather_clock.png"));
@@ -41,65 +45,64 @@ public class GrandfatherClockBlockEntityRenderer implements BlockEntityRenderer<
         map.put(GrandfatherClockBlock.Type.OMINOUS, Identifier.of(CozyHome.MOD_ID,"textures/block/grandfather_clock/ominous_grandfather_clock_inactive.png"));
     });
 
-    // How far does this block render.
     @Override
     public int getRenderDistance() {
         return 64;
     }
 
     public GrandfatherClockBlockEntityRenderer(BlockEntityRendererFactory.Context ctx) {
-        // Use a custom model layer (make sure to register it in the client mod initializer)
-        this.grandfather_clock = new GrandfatherClockModel(ctx.getLayerModelPart(ModEntityModelLayers.GRANDFATHER_CLOCK));
+        this.grandfatherClock = new GrandfatherClockModel(ctx.getLayerModelPart(ModEntityModelLayers.GRANDFATHER_CLOCK));
+        this.quartzDial = new QuartzGrandfatherClockDialModel(ctx.getLayerModelPart(ModEntityModelLayers.QUARTZ_GRANDFATHER_CLOCK_DIAL));
     }
 
     @Override
     public void render(GrandfatherClockBlockEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
         BlockState blockState = entity.getCachedState();
+        if (blockState.get(ModProperties.TRIPLE_TALL_BLOCK) != TripleTallBlock.TOP) return;
 
-        if (blockState.get(ModProperties.TRIPLE_TALL_BLOCK) == TripleTallBlock.TOP) {
-            matrices.push();
-            matrices.translate(0.5, -0.5, 0.5);
-            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180));
-            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(ModProperties.setSeatRotationFromRotation(entity.getCachedState())));
+        matrices.push();
+        matrices.translate(0.5, -0.5, 0.5);
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180));
 
-            GrandfatherClockBlock.GrandfatherClockType clockType = ((GrandfatherClockBlock) blockState.getBlock()).getGrandfatherClockType();
+        GrandfatherClockBlock.GrandfatherClockType clockType = ((GrandfatherClockBlock) blockState.getBlock()).getGrandfatherClockType();
+        float renderRotation = clockType == GrandfatherClockBlock.Type.QUARTZ
+                ? RotationPropertyHelper.toDegrees(blockState.get(Properties.ROTATION))
+                : ModProperties.setSeatRotationFromRotation(blockState);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(renderRotation));
 
-            // Interpolate angles for smooth rendering
-            float interpolatedHourAngle = MathHelper.lerp(tickDelta, entity.lastHourHandAngle, entity.currentHourHandAngle);
-            float interpolatedMinuteAngle = MathHelper.lerp(tickDelta, entity.lastMinuteHandAngle, entity.currentMinuteHandAngle);
-            float interpolatedPendulumAngle = MathHelper.lerp(tickDelta, entity.lastPendulumAngle, entity.currentPendulumAngle);
+        float hourAngle = lerpAngleDegrees(tickDelta, entity.lastHourHandAngle, entity.currentHourHandAngle);
+        float minuteAngle = lerpAngleDegrees(tickDelta, entity.lastMinuteHandAngle, entity.currentMinuteHandAngle);
+        float pendulumAngle = MathHelper.lerp(tickDelta, entity.lastPendulumAngle, entity.currentPendulumAngle);
+        grandfatherClock.setAngles(
+                hourAngle * ((float) Math.PI / 180.0F),
+                minuteAngle * ((float) Math.PI / 180.0F),
+                pendulumAngle * ((float) Math.PI / 180.0F));
 
-            // Set angles in the model
-            this.grandfather_clock.setAngles(
-                    interpolatedHourAngle * ((float) Math.PI / 180.0f),  // Hour hand (radians)
-                    interpolatedMinuteAngle * ((float) Math.PI / 180.0f), // Minute hand (radians)
-                    interpolatedPendulumAngle * ((float) Math.PI / 180.0f) // Pendulum swing (radians)
-            );
-
-            // Render the clock
-            RenderLayer clockRenderLayer = getGrandfatherClockRenderLayer(clockType, blockState);
-            VertexConsumer clockVertexConsumer = vertexConsumers.getBuffer(clockRenderLayer);
-            grandfather_clock.render(matrices, clockVertexConsumer, light, overlay);
-            matrices.pop();
+        VertexConsumer clockVertices = vertexConsumers.getBuffer(getGrandfatherClockRenderLayer(clockType, blockState));
+        if (clockType == GrandfatherClockBlock.Type.QUARTZ) {
+            // Align with the restored baked face and keep the dial and hands outside it.
+            matrices.translate(0.0D, -3.0D / 16.0D, -5.0D / 64.0D);
+            VertexConsumer dialVertices = vertexConsumers.getBuffer(RenderLayer.getEntityCutoutNoCullZOffset(QUARTZ_DIAL_TEXTURE));
+            quartzDial.render(matrices, dialVertices, light, overlay);
+            grandfatherClock.renderHands(matrices, clockVertices, light, overlay);
+        } else {
+            grandfatherClock.render(matrices, clockVertices, light, overlay);
         }
+        matrices.pop();
     }
 
-
-
+    private static float lerpAngleDegrees(float tickDelta, float start, float end) {
+        return start + tickDelta * MathHelper.wrapDegrees(end - start);
+    }
 
     public static RenderLayer getGrandfatherClockRenderLayer(GrandfatherClockBlock.GrandfatherClockType type, BlockState blockState) {
         Identifier identifier;
-
         if (type == GrandfatherClockBlock.Type.OMINOUS) {
-            // If the grandfather_clock type is TRIAL and a player is detected
-            if (blockState.get(Properties.TRIGGERED)) {
-                identifier = Identifier.of(CozyHome.MOD_ID, "textures/block/grandfather_clock/ominous_grandfather_clock_active.png");
-            } else {
-                identifier = Identifier.of(CozyHome.MOD_ID, "textures/block/grandfather_clock/ominous_grandfather_clock_inactive.png");
-            }
+            identifier = blockState.get(Properties.TRIGGERED)
+                    ? Identifier.of(CozyHome.MOD_ID, "textures/block/grandfather_clock/ominous_grandfather_clock_active.png")
+                    : Identifier.of(CozyHome.MOD_ID, "textures/block/grandfather_clock/ominous_grandfather_clock_inactive.png");
         } else {
-            // If the grandfather_clock type is not TRIAL, get the identifier from the texture map
-            identifier = grandfather_clock_TEXTURES.get(type);
+            identifier = TEXTURES.get(type);
         }
         return RenderLayer.getEntityCutoutNoCullZOffset(identifier);
     }

@@ -209,6 +209,7 @@ public class SofaBlock extends AbstractSeatBlock {
         BAMBOO("bamboo"),
         CRIMSON("crimson"),
         WARPED("warped"),
+        QUARTZ("quartz"),
         PRINCESS("princess"),
         IRON("iron"),
         GLASS("iron"),

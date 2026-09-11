@@ -9,6 +9,7 @@ import net.luckystudio.cozyhome.entity.custom.SeatEntity;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
@@ -205,8 +206,6 @@ public class TelescopeBlock extends BlockWithEntity implements Waterloggable, Se
             return;
         }
 
-        world.setBlockState(pos, state.with(TRIGGERED, true));
-
         if (world.getBlockEntity(pos) instanceof TelescopeBlockEntity telescopeBlockEntity) {
             telescopeBlockEntity.setYaw(getModelYawForPlayerYaw(state, player.getYaw()));
             telescopeBlockEntity.setPitch(-player.getPitch());
@@ -217,8 +216,15 @@ public class TelescopeBlock extends BlockWithEntity implements Waterloggable, Se
         seat.setYaw(player.getYaw());
         seat.setAngles(player.getYaw(), 0);
 
-        world.spawnEntity(seat);
-        player.startRiding(seat);
+        if (!world.spawnEntity(seat)) {
+            return;
+        }
+        if (!player.startRiding(seat)) {
+            seat.remove(Entity.RemovalReason.DISCARDED);
+            return;
+        }
+
+        world.setBlockState(pos, state.with(TRIGGERED, true));
     }
 
     public static float getModelYawForPlayerYaw(BlockState state, float playerYaw) {

@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks;
 
+import net.luckystudio.cozyhome.block.ModBlocks;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink.AbstractSinkBlock;
 import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -66,6 +67,17 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         // Particle positions
         double faucetHeight = state.getBlock() instanceof AbstractSinkBlock ? 0.6625 : 0.55; // raised by one Minecraft pixel to align with the pipe mouth
         Vec3d centerTop = Vec3d.ofCenter(blockPos).add(0.0, faucetHeight, 0.0);
+
+        // The restored quartz sink has a deeper faucet neck than the rewrite model.
+        // Move only its emitter toward the actual pipe mouth.
+        if (state.isOf(ModBlocks.QUARTZ_SINK_COUNTER)) {
+            net.minecraft.util.math.Direction faucetSide = state.get(Properties.HORIZONTAL_FACING);
+            centerTop = centerTop.add(
+                    faucetSide.getOffsetX() * (3.0D / 16.0D),
+                    0.0D,
+                    faucetSide.getOffsetZ() * (3.0D / 16.0D)
+            );
+        }
         Vec3d center = new Vec3d(blockPos.getX() + 0.5, blockPos.getY() + waterHoldingBlock.getLiquidLevelHeight(state), blockPos.getZ() + 0.5);
 
         // Spawn particles

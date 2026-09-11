@@ -32,6 +32,7 @@ public class WallClockBlockEntityRenderer implements BlockEntityRenderer<WallClo
         map.put(WallClockBlock.Type.BAMBOO, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/bamboo_wall_clock.png"));
         map.put(WallClockBlock.Type.CRIMSON, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/crimson_wall_clock.png"));
         map.put(WallClockBlock.Type.WARPED, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/warped_wall_clock.png"));
+        map.put(WallClockBlock.Type.QUARTZ, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/quartz_wall_clock_hands.png"));
         map.put(WallClockBlock.Type.PRINCESS, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/princess_wall_clock.png"));
         map.put(WallClockBlock.Type.IRON, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/iron_wall_clock.png"));
         map.put(WallClockBlock.Type.GLASS, Identifier.of(CozyHome.MOD_ID,"textures/block/wall_clock/glass_wall_clock.png"));
@@ -59,9 +60,9 @@ public class WallClockBlockEntityRenderer implements BlockEntityRenderer<WallClo
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(ModProperties.setSeatRotationFromFacing(entity.getCachedState())));
         WallClockBlock.ClockType clockType = ((WallClockBlock) blockState.getBlock()).getClockType();
 
-        // Interpolate angles for smooth rendering
-        float interpolatedHourAngle = MathHelper.lerp(tickDelta, entity.lastHourHandAngle, entity.currentHourHandAngle);
-        float interpolatedMinuteAngle = MathHelper.lerp(tickDelta, entity.lastMinuteHandAngle, entity.currentMinuteHandAngle);
+        // Interpolate over the 0/360 boundary along the shortest route.
+        float interpolatedHourAngle = lerpAngleDegrees(tickDelta, entity.lastHourHandAngle, entity.currentHourHandAngle);
+        float interpolatedMinuteAngle = lerpAngleDegrees(tickDelta, entity.lastMinuteHandAngle, entity.currentMinuteHandAngle);
 
         // Set angles in the model
         this.wall_clock.setAngles(
@@ -69,11 +70,20 @@ public class WallClockBlockEntityRenderer implements BlockEntityRenderer<WallClo
                 interpolatedMinuteAngle * ((float) Math.PI / 180.0f) // Minute hand (radians)
         );
 
-        // Render the clock
         RenderLayer clockRenderLayer = getClockRenderLayer(clockType);
         VertexConsumer clockVertexConsumer = vertexConsumers.getBuffer(clockRenderLayer);
-        wall_clock.render(matrices, clockVertexConsumer, light, overlay);
+        if (clockType == WallClockBlock.Type.QUARTZ) {
+            // The original quartz body is the baked block model; draw only the moving hands.
+            matrices.translate(0.0D, 0.0D, -1.0D / 64.0D);
+            wall_clock.renderHands(matrices, clockVertexConsumer, light, overlay);
+        } else {
+            wall_clock.render(matrices, clockVertexConsumer, light, overlay);
+        }
         matrices.pop();
+    }
+
+    private static float lerpAngleDegrees(float tickDelta, float start, float end) {
+        return start + tickDelta * MathHelper.wrapDegrees(end - start);
     }
 
     public static RenderLayer getClockRenderLayer(WallClockBlock.ClockType type) {
